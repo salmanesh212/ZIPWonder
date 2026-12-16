@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nocturne — Progression et résultat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#F0A93B}a:hover{color:#FFC56E}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.step{margin:0 0 12px 6px;font-size:12px;color:#9AA4B2}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:40px;display:flex;gap:40px;justify-content:center;align-items:flex-start;font-family:'Readex Pro',sans-serif;color:#E8ECF2;background:#07090C;border-radius:12px">
+  <div style="width:540px">
+    <p class="step">Progression</p>
+    <div style="border-radius:22px;background:#0D1015;border:1px solid #232A34;padding:32px 28px 26px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de la compression" style="position:relative;width:220px;height:220px">
+        <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#1D232C" stroke-width="10"></circle><circle cx="110" cy="110" r="96" fill="none" stroke="#F0A93B" stroke-width="10" stroke-linecap="round" stroke-dasharray="374 603" transform="rotate(-90 110 110)"></circle></svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <span style="font-size:52px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums">62<span style="font-size:22px;color:#9AA4B2">%</span></span>
+          <span style="margin-top:6px;font-size:13px;color:#9AA4B2">774 / 1 240 fichiers</span>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <h1 style="margin:0;font-size:20px;font-weight:500">Compression de Projet client.zip</h1>
+        <p style="margin:6px 0 0;font-size:13px;color:#9AA4B2">148 Mo/s · environ 12 s restantes</p>
+      </div>
+      <p class="mono" style="margin:0;width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#151A21;color:#9AA4B2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">images/shooting/IMG_4821.jpg</p>
+      <div style="display:flex;gap:10px">
+        <button style="height:44px;padding:0 22px;border-radius:22px;border:1px solid #3A4350;background:#151A21;color:#E8ECF2;font:inherit;font-size:14px">Pause</button>
+        <button style="height:44px;padding:0 22px;border-radius:22px;border:1px solid #3A4350;background:#151A21;color:#E8ECF2;font:inherit;font-size:14px">Annuler</button>
+        <button style="height:44px;padding:0 22px;border-radius:22px;border:0;background:transparent;color:#F0A93B;font:inherit;font-size:14px">Masquer</button>
+      </div>
+    </div>
+  </div>
+  <div style="width:540px">
+    <p class="step">Résultat</p>
+    <div style="border-radius:22px;background:#151A21;border:1px solid #2F3743;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:52px;height:52px;border-radius:26px;background:#18332A;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5ED3A6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+        <div>
+          <h1 style="margin:0;font-size:22px;font-weight:500">C'est extrait</h1>
+          <p style="margin:2px 0 0;font-size:13px;color:#9AA4B2">1 237 fichiers dans Documents\Projet client</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="padding:12px 14px;border-radius:14px;background:#1E1612;border:1px solid #4A2C22"><span style="display:block;font-size:14px;color:#FFD9D2">2 fichiers à risque laissés de côté</span><span class="mono" style="color:#E3C3BC">demarrage.bat · hosts</span></div>
+        <div style="padding:12px 14px;border-radius:14px;background:#1D232C"><span style="display:block;font-size:14px">1 fichier gardé en double</span><span class="mono" style="color:#9AA4B2">budget.xlsx → budget (2).xlsx</span></div>
+        <div style="padding:12px 14px;border-radius:14px;background:#1D232C;font-size:14px;color:#C7CED8">Dates d'origine conservées</div>
+      </div>
+      <button style="height:54px;border:0;border-radius:27px;background:#F0A93B;color:#1A1206;font:inherit;font-weight:500;font-size:16px">Ouvrir le dossier</button>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><a href="#">Voir le rapport</a><a href="#" style="color:#9AA4B2">Fermer</a></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

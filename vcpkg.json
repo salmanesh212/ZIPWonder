@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "zipwonder",
+  "version": "0.1.0",
+  "description": "Bibliothèques tierces de ZipWonder. ADR-0004 : aucune LZMA, xz, zstd ni 7z.",
+  "builtin-baseline": "912a0edc0f3735364dbb855ee0eb6b69418fdf5f",
+  "dependencies": [
+    "zlib",
+    "bzip2",
+    {
+      "name": "minizip-ng",
+      "default-features": false,
+      "features": ["zlib", "bzip2"]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pli — Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#3B36E0}a:hover{color:#2A25B8}
+.fold{clip-path:polygon(0 0,calc(100% - 56px) 0,100% 56px,100% 100%,0 100%)}
+.disp{font-family:'Bricolage Grotesque',sans-serif}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Instrument Sans',sans-serif;color:#12121A;background:#F3F4F8;border-radius:10px;overflow:hidden;border:1px solid #DADCE5">
+  <header style="height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 8px 0 24px">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M0 4a4 4 0 0 1 4-4h14l10 10v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#12121A"></path><path d="M18 0v6a4 4 0 0 0 4 4h6z" fill="#FF6A2B"></path><path d="M7 9h9l-9 10h11" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"></path></svg>
+    <span class="disp" style="font-weight:800;font-size:19px;letter-spacing:-0.02em">zipwonder</span>
+    <div style="flex:1"></div>
+    <button style="height:36px;padding:0 12px;display:flex;align-items:center;gap:12px;border:0;border-radius:8px;background:#FFFFFF;font:inherit;font-size:13px;color:#4A4C5C;box-shadow:inset 0 0 0 1px #DADCE5">Chercher une action<span style="font-size:11px;padding:2px 6px;border-radius:4px;background:#F3F4F8">Ctrl K</span></button>
+    <button aria-label="Réduire" style="width:44px;height:36px;border:0;background:transparent;color:#4A4C5C">—</button>
+    <button aria-label="Fermer" style="width:44px;height:36px;border:0;background:transparent;color:#4A4C5C">✕</button>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;gap:20px;padding:8px 24px 24px;min-height:0">
+    <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-height:0">
+      <button class="fold" style="position:relative;border:0;border-radius:18px;background:#3B36E0;color:#FFFFFF;text-align:left;padding:36px;display:flex;flex-direction:column;justify-content:space-between;font:inherit">
+        <span style="font-size:14px;font-weight:600;opacity:.85">Des fichiers → une archive</span>
+        <span><span class="disp" style="display:block;font-size:76px;font-weight:800;line-height:.95;letter-spacing:-0.04em">Compresser</span><span style="display:block;margin-top:14px;font-size:16px;line-height:1.5;max-width:380px;opacity:.9">Choisissez ou déposez des fichiers et des dossiers. ZIP ou TAR.</span></span>
+      </button>
+      <button class="fold" style="position:relative;border:0;border-radius:18px;background:#FF6A2B;color:#1F0D02;text-align:left;padding:36px;display:flex;flex-direction:column;justify-content:space-between;font:inherit">
+        <span style="font-size:14px;font-weight:600;">Une archive → vos fichiers</span>
+        <span><span class="disp" style="display:block;font-size:76px;font-weight:800;line-height:.95;letter-spacing:-0.04em">Extraire</span><span style="display:block;margin-top:14px;font-size:16px;line-height:1.5;max-width:380px">On vérifie l'archive avant d'écrire quoi que ce soit, puis on vous montre ce qu'elle contient.</span></span>
+      </button>
+    </div>
+    <section style="display:flex;align-items:center;gap:12px">
+      <h2 style="margin:0 8px 0 0;font-size:13px;font-weight:600;color:#4A4C5C">Récentes</h2>
+      <a href="#" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DADCE5;color:#12121A;text-decoration:none;font-size:14px"><span style="width:8px;height:8px;border-radius:4px;background:#FF6A2B"></span>projet-client.zip</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DADCE5;color:#12121A;text-decoration:none;font-size:14px"><span style="width:8px;height:8px;border-radius:4px;background:#FF6A2B"></span>sauvegarde-photos.tar</a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DADCE5;color:#12121A;text-decoration:none;font-size:14px"><span style="width:8px;height:8px;border-radius:4px;background:#3B36E0"></span>factures-2026.zip</a>
+      <div style="flex:1"></div>
+      <span style="font-size:13px;color:#4A4C5C">Ou déposez n'importe quoi sur cette fenêtre</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Signal — Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#0B7A6B}a:hover{color:#075A4F}
+.mono{font-family:'IBM Plex Mono',monospace}
+.tr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 110px 70px 150px;gap:16px;align-items:center;height:44px;padding:0 4px;border-bottom:1px solid #E3E6EB;font-size:13px}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;color:#14171C;background:#F7F8FA;border:1px solid #D5D9E0;border-radius:10px;overflow:hidden">
+  <header style="height:48px;flex:none;display:flex;align-items:center;gap:16px;padding:0 8px 0 16px;background:#FFFFFF;border-bottom:1px solid #E3E6EB">
+    <div style="display:flex;align-items:center;gap:10px;width:216px">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#14171C"></rect><path d="M7 7h12L7 19h12" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path><path d="M10.5 15.5l2 -2M13.5 12.5l2 -2" stroke="#3CCFB6" stroke-width="2.2"></path></svg>
+      <span style="font-weight:600;font-size:15px;letter-spacing:-0.01em">ZipWonder</span>
+    </div>
+    <button style="flex:1;max-width:520px;margin:0 auto;height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;border:1px solid #E3E6EB;border-radius:7px;background:#F7F8FA;font:inherit;font-size:13px;color:#5B6472">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="flex:1;text-align:left">Rechercher une action, un fichier…</span>
+      <kbd class="mono" style="font-size:11px;padding:2px 6px;border:1px solid #D5D9E0;border-radius:4px;background:#FFFFFF;color:#5B6472">Ctrl K</kbd>
+    </button>
+    <div style="display:flex;width:216px;justify-content:flex-end">
+      <button aria-label="Paramètres" style="width:44px;height:36px;border:0;background:transparent;color:#5B6472"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></button>
+      <button aria-label="Réduire" style="width:44px;height:36px;border:0;background:transparent;color:#5B6472">—</button>
+      <button aria-label="Fermer" style="width:44px;height:36px;border:0;background:transparent;color:#5B6472">✕</button>
+    </div>
+  </header>
+  <main style="flex:1;min-height:0;box-sizing:border-box;padding:36px 64px 24px;display:flex;flex-direction:column;gap:22px">
+    <h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-0.02em">Que voulez-vous faire ?</h1>
+    <div style="height:280px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid #D5D9E0;background:#FFFFFF">
+      <section aria-label="Compresser" style="background:#14171C;color:#FFFFFF;padding:32px 36px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:34px;font-weight:600;letter-spacing:-0.02em">Compresser</h2>
+        <p style="margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#C9CFD8">Déposez ici des fichiers ou des dossiers pour en faire une archive ZIP ou TAR.</p>
+        <div style="flex:1"></div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <button style="height:42px;padding:0 18px;border:0;border-radius:8px;background:#FFFFFF;color:#14171C;font:inherit;font-weight:500;font-size:14px">Choisir des fichiers</button>
+          <kbd class="mono" style="font-size:12px;color:#C9CFD8">Ctrl N</kbd>
+        </div>
+      </section>
+      <div aria-hidden="true" style="position:relative;background:#FFFFFF">
+        <div style="position:absolute;top:0;bottom:0;left:9px;width:13px;background-image:repeating-linear-gradient(180deg,#14171C 0 7px,transparent 7px 14px)"></div>
+        <div style="position:absolute;top:7px;bottom:0;right:9px;width:13px;background-image:repeating-linear-gradient(180deg,#0B7A6B 0 7px,transparent 7px 14px)"></div>
+        <div style="position:absolute;left:7px;top:118px;width:30px;height:44px;border-radius:7px;background:#0B7A6B;box-shadow:0 2px 6px rgba(20,23,28,.3);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;box-sizing:border-box"><span style="width:10px;height:6px;border-radius:3px;border:2px solid #FFFFFF"></span></div>
+      </div>
+      <section aria-label="Extraire" style="padding:32px 36px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:34px;font-weight:600;letter-spacing:-0.02em;color:#0B7A6B">Extraire</h2>
+        <p style="margin:0;max-width:360px;font-size:15px;line-height:1.5;color:#3D4552">Déposez ici une archive. Elle est vérifiée avant toute écriture : rien ne sort du dossier que vous choisissez.</p>
+        <div style="flex:1"></div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <button style="height:42px;padding:0 18px;border:0;border-radius:8px;background:#0B7A6B;color:#FFFFFF;font:inherit;font-weight:500;font-size:14px">Ouvrir une archive</button>
+          <kbd class="mono" style="font-size:12px;color:#5B6472">Ctrl O</kbd>
+        </div>
+      </section>
+    </div>
+    <section aria-label="Récemment ouvertes" style="display:flex;flex-direction:column">
+      <h2 style="margin:0 0 6px;font-size:15px;font-weight:600">Récemment ouvertes</h2>
+      <div class="tr" style="height:30px;font-size:12px;color:#5B6472"><span>Nom</span><span>Emplacement</span><span>Ouverte</span><span>Format</span><span>Vérification</span></div>
+      <a href="#" class="tr" style="color:#14171C;text-decoration:none"><span style="font-weight:500">projet-client.zip</span><span style="color:#5B6472">Téléchargements</span><span style="color:#5B6472">hier</span><span class="mono" style="font-size:12px">ZIP</span><span style="justify-self:start;font-size:12px;font-weight:500;padding:2px 8px;border-radius:10px;background:#FFF4DB;color:#5C3B00">2 à vérifier</span></a>
+      <a href="#" class="tr" style="color:#14171C;text-decoration:none"><span style="font-weight:500">sauvegarde-photos.tar</span><span style="color:#5B6472">Documents</span><span style="color:#5B6472">9 déc.</span><span class="mono" style="font-size:12px">TAR</span><span style="justify-self:start;font-size:12px;font-weight:500;padding:2px 8px;border-radius:10px;background:#E3F3F0;color:#075A4F">Sûre</span></a>
+      <a href="#" class="tr" style="color:#14171C;text-decoration:none"><span style="font-weight:500">factures-2026.zip</span><span style="color:#5B6472">Bureau</span><span style="color:#5B6472">2 déc.</span><span class="mono" style="font-size:12px">ZIP</span><span style="justify-self:start;font-size:12px;font-weight:500;padding:2px 8px;border-radius:10px;background:#E3F3F0;color:#075A4F">Sûre</span></a>
+    </section>
+    <div style="flex:1"></div>
+    <p style="margin:0;font-size:12px;color:#5B6472">Formats disponibles dans cette version : <span class="mono" style="color:#14171C">ZIP</span> et <span class="mono" style="color:#14171C">TAR</span>. Déposez n'importe où dans la fenêtre.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

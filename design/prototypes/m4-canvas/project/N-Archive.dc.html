@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nocturne — Archive ouverte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#F0A93B}a:hover{color:#FFC56E}
+.r{display:grid;grid-template-columns:28px minmax(0,1fr) 100px 140px;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:10px;font-size:14px}
+.n{text-align:right;color:#9AA4B2;font-variant-numeric:tabular-nums}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;font-family:'Readex Pro',sans-serif;color:#E8ECF2;background:#0D1015;border-radius:12px;overflow:hidden;border:1px solid #232A34">
+  <header style="height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 8px 0 20px">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#F0A93B"></rect><path d="M8 8.5h12L8 19.5h12" fill="none" stroke="#1A1206" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <nav aria-label="Emplacement" style="display:flex;gap:6px;align-items:center;font-size:13px">
+      <a href="#" style="padding:6px 12px;border-radius:14px;background:#151A21;color:#C7CED8;text-decoration:none">Accueil</a><span style="color:#4A5361">/</span>
+      <a href="#" style="padding:6px 12px;border-radius:14px;background:#262019;color:#F0A93B;text-decoration:none">projet-client.zip</a>
+    </nav>
+    <div style="flex:1"></div>
+    <button style="height:36px;padding:0 14px;display:flex;align-items:center;gap:10px;border:1px solid #2A313C;border-radius:18px;background:#151A21;font:inherit;font-size:13px;color:#9AA4B2">Rechercher<span style="font-size:11px">Ctrl K</span></button>
+    <button aria-label="Réduire" style="width:44px;height:36px;border:0;background:transparent;color:#9AA4B2">—</button>
+    <button aria-label="Fermer" style="width:44px;height:36px;border:0;background:transparent;color:#9AA4B2">✕</button>
+  </header>
+  <section style="padding:12px 40px 0;display:flex;align-items:flex-end;gap:32px">
+    <div style="flex:1">
+      <h1 style="margin:0;font-size:32px;font-weight:500;letter-spacing:-0.01em">projet-client.zip</h1>
+      <p style="margin:6px 0 0;font-size:14px;color:#9AA4B2">1 240 éléments · 1,1 Go compressés, 2,3 Go une fois extraits · ZIP</p>
+    </div>
+    <div style="width:420px">
+      <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px"><span style="width:62%;background:#F0A93B"></span><span style="width:26%;background:#8C9CFF"></span><span style="width:12%;background:#5ED3A6"></span></div>
+      <div style="display:flex;gap:16px;margin-top:8px;font-size:12px;color:#C7CED8"><span><span style="color:#F0A93B">●</span> Images 1,9 Go</span><span><span style="color:#8C9CFF">●</span> Code 402 Mo</span><span><span style="color:#5ED3A6">●</span> Documents 18 Mo</span></div>
+    </div>
+  </section>
+  <div style="flex:1;display:flex;gap:24px;padding:24px 40px 0;min-height:0">
+    <section aria-label="Contenu" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+      <div class="r" style="height:30px;font-size:12px;color:#9AA4B2"><span></span><span>Nom</span><span class="n">Taille</span><span>Modifié</span></div>
+      <div class="r" style="background:#151A21"><span style="color:#F0A93B">▰</span><span>images</span><span class="n">1,9 Go</span><span style="color:#9AA4B2">11 déc. 2026</span></div>
+      <div class="r"><span style="color:#8C9CFF">▰</span><span>sources</span><span class="n">402 Mo</span><span style="color:#9AA4B2">12 déc. 2026</span></div>
+      <div class="r"><span style="color:#5ED3A6">▰</span><span>contrats</span><span class="n">18 Mo</span><span style="color:#9AA4B2">3 déc. 2026</span></div>
+      <div class="r"><span style="color:#5ED3A6">▪</span><span>budget.xlsx</span><span class="n">41 Ko</span><span style="color:#9AA4B2">3 nov. 2026</span></div>
+      <div class="r"><span style="color:#5ED3A6">▪</span><span>lisez-moi.txt</span><span class="n">2 Ko</span><span style="color:#9AA4B2">3 nov. 2026</span></div>
+    </section>
+    <aside aria-label="Éléments mis à l'écart" style="width:340px;flex:none;align-self:flex-start;box-sizing:border-box;padding:18px;border-radius:16px;background:#1E1612;border:1px solid #4A2C22;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9B8C" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v5M12 16v.5"></path></svg>
+        <h2 style="margin:0;font-size:15px;font-weight:500;color:#FFD9D2">Mis à l'écart · 2</h2>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.5;color:#E3C3BC">Ces fichiers essaient d'écrire hors du dossier où vous extrairez. Ils ne seront pas extraits sans votre choix.</p>
+      <div style="padding:10px 12px;border-radius:10px;background:#2A1C17"><span class="mono" style="display:block;color:#FFD9D2;word-break:break-all">../../Users/Public/demarrage.bat</span><span style="font-size:12px;color:#E3C3BC">remonte hors du dossier</span></div>
+      <div style="padding:10px 12px;border-radius:10px;background:#2A1C17"><span class="mono" style="display:block;color:#FFD9D2;word-break:break-all">C:\Windows\System32\drivers\etc\hosts</span><span style="font-size:12px;color:#E3C3BC">chemin absolu vers le système</span></div>
+    </aside>
+  </div>
+  <div style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:30px;background:#1D232C;border:1px solid #2F3743;box-shadow:0 18px 40px rgba(0,0,0,.45)">
+    <button style="height:44px;padding:0 18px;border:0;border-radius:22px;background:transparent;color:#E8ECF2;font:inherit;font-size:14px">Aperçu</button>
+    <button style="height:44px;padding:0 18px;border:0;border-radius:22px;background:transparent;color:#E8ECF2;font:inherit;font-size:14px">Tester</button>
+    <button style="height:44px;padding:0 24px;border:0;border-radius:22px;background:#F0A93B;color:#1A1206;font:inherit;font-weight:500;font-size:14px">Extraire…</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

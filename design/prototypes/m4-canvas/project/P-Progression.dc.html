@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pli — Progression et résultat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#3B36E0}a:hover{color:#2A25B8}
+.disp{font-family:'Bricolage Grotesque',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.step{margin:0 0 10px 4px;font-size:12px;font-weight:600;color:#4A4C5C}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:40px;display:flex;gap:40px;justify-content:center;align-items:flex-start;font-family:'Instrument Sans',sans-serif;color:#12121A;background:#E4E5EC;border-radius:10px">
+  <div style="width:540px">
+    <p class="step">Progression</p>
+    <div style="border-radius:18px;background:#3B36E0;color:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 50px rgba(18,18,26,.18)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><span style="font-size:13px;opacity:.85">Compression</span><h1 class="disp" style="margin:2px 0 0;font-size:24px;font-weight:700">Projet client.zip</h1></div>
+        <span class="disp" style="font-size:88px;font-weight:800;letter-spacing:-0.04em;line-height:.8;font-variant-numeric:tabular-nums">62<span style="font-size:36px">%</span></span>
+      </div>
+      <div role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progression" style="display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;height:28px">
+        <span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FFFFFF;border-radius:3px"></span><span style="background:#FF6A2B;border-radius:3px 14px 3px 3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span><span style="background:rgba(255,255,255,.22);border-radius:3px"></span>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px"><span>774 / 1 240 fichiers</span><span>148 Mo/s</span><span>environ 12 s</span></div>
+      <p class="mono" style="margin:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">images/shooting/IMG_4821.jpg</p>
+      <div style="display:flex;gap:10px">
+        <button style="height:46px;padding:0 22px;border:0;border-radius:12px;background:#FFFFFF;color:#3B36E0;font:inherit;font-weight:600;font-size:15px">Pause</button>
+        <button style="height:46px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#FFFFFF;font:inherit;font-size:15px">Annuler</button>
+      </div>
+    </div>
+  </div>
+  <div style="width:540px">
+    <p class="step">Résultat</p>
+    <div style="border-radius:18px;background:#FFFFFF;overflow:hidden;box-shadow:0 20px 50px rgba(18,18,26,.18)">
+      <div style="padding:24px;background:#FF6A2B;color:#1F0D02;position:relative">
+        <span style="font-size:13px;font-weight:600">Extraction terminée</span>
+        <h1 class="disp" style="margin:4px 0 0;font-size:36px;font-weight:800;letter-spacing:-0.03em;line-height:1">1 237 fichiers prêts</h1>
+        <p style="margin:8px 0 0;font-size:14px">dans Documents\Projet client</p>
+        <div style="position:absolute;right:0;top:0;border-style:solid;border-width:0 36px 36px 0;border-color:transparent #E4E5EC transparent transparent"></div>
+      </div>
+      <ul style="margin:0;padding:8px 24px;list-style:none">
+        <li style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E5EC"><span class="disp" style="width:28px;font-size:20px;font-weight:800;color:#BE123C">2</span><span><strong style="display:block;font-size:14px">fichiers suspects ignorés</strong><span class="mono" style="color:#4A4C5C">demarrage.bat · hosts</span></span></li>
+        <li style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E5EC"><span class="disp" style="width:28px;font-size:20px;font-weight:800;color:#3B36E0">1</span><span><strong style="display:block;font-size:14px">fichier gardé en double</strong><span class="mono" style="color:#4A4C5C">budget.xlsx → budget (2).xlsx</span></span></li>
+        <li style="display:flex;gap:12px;padding:12px 0"><span class="disp" style="width:28px;font-size:20px;font-weight:800;color:#12121A">✓</span><span style="font-size:14px;padding-top:3px">Dates d'origine conservées</span></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:10px;padding:0 24px 24px">
+        <a href="#" style="flex:1;font-size:14px;font-weight:600">Voir le rapport</a>
+        <button style="height:48px;padding:0 18px;border:0;border-radius:12px;background:#F3F4F8;font:inherit;font-size:15px;color:#12121A">Fermer</button>
+        <button style="height:48px;padding:0 22px;border:0;border-radius:12px;background:#12121A;color:#FFFFFF;font:inherit;font-weight:600;font-size:15px">Ouvrir le dossier</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

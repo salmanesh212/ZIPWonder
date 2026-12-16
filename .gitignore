@@ -1,0 +1,76 @@
+# Compilation
+/build/
+/out/
+.qt/
+CMakeUserPresets.json
+compile_commands.json
+
+# Éditeurs
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Journaux et fichiers temporaires
+*.log
+*.zwpart
+*.tmp
+
+# Secrets : ne jamais versionner
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+
+# Données interdites au dépôt (brief §14)
+analysis/
+zipwonder-analysis/
+*.vhd
+*.vhdx
+*.avhdx
+*.vmcx
+*.vmrs
+
+# Aperçus générés à partir des maquettes
+/design/prototypes/m4-preview/
+
+# Rapports et consignes de jalons (M4_REPORT.md, M4_KICKOFF_PROMPT.md…) : restent en local uniquement.
+# L'état courant est dans PROJECT_STATE.md et CHANGELOG.md, qui sont versionnés.
+/M[0-9]*_REPORT.md
+/M[0-9]*_KICKOFF_PROMPT.md
+
+# Fichiers parasites créés par qt_add_translations quand un argument est mal interprété.
+/src/ui/fr
+/src/ui/SOURCE_LANGUAGE
+
+# Scripts locaux (build.ps1, setup-frago.ps1…) : gardés en local, non versionnés.
+/scripts/
+
+# Fichiers sensibles supplémentaires : certificats, clés, identifiants, jetons.
+*.pem
+*.crt
+*.cer
+*.der
+*.csr
+*.jks
+*.keystore
+*.snk
+*.ppk
+id_rsa*
+id_ed25519*
+*.gpg
+*.asc
+.npmrc
+.pypirc
+.netrc
+credentials*.json
+secrets*.json
+*secret*
+*.token
+.git-credentials
+*.kdbx
+*.sqlite
+*.db
+*.dmp
+*.mdmp

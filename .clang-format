@@ -1,0 +1,17 @@
+# Style C++ de ZipWonder (proche du style Qt). Appliqué avec clang-format 18 ou plus.
+BasedOnStyle: WebKit
+ColumnLimit: 110
+IndentWidth: 4
+PointerAlignment: Right
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass: true
+  AfterFunction: true
+  AfterNamespace: false
+  AfterStruct: true
+  AfterEnum: false
+  SplitEmptyFunction: false
+NamespaceIndentation: None
+SortIncludes: CaseInsensitive
+IncludeBlocks: Regroup
+AllowShortFunctionsOnASingleLine: Inline

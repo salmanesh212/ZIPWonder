@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Signal — Extraction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#0B7A6B}a:hover{color:#075A4F}
+.mono{font-family:'IBM Plex Mono',monospace}
+.step{margin:0 0 10px 4px;font-size:12px;font-weight:600;color:#3D4552}
+.opt{display:flex;flex-direction:column;gap:2px;width:100%;padding:11px 14px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;text-align:left;color:#14171C}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:40px;display:flex;gap:40px;align-items:flex-start;justify-content:center;font-family:'IBM Plex Sans',sans-serif;color:#14171C;background:#D9DDE3;border-radius:10px">
+  <div style="width:540px">
+    <p class="step">1 · Avant toute écriture</p>
+    <div role="alertdialog" aria-labelledby="w1" style="background:#FFFFFF;border-radius:14px;box-shadow:0 24px 60px rgba(20,23,28,.22);overflow:hidden">
+      <div style="height:6px;background-image:repeating-linear-gradient(90deg,#B26B00 0 6px,#FFE7C2 6px 12px)"></div>
+      <div style="padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="flex:none;width:40px;height:40px;border-radius:10px;background:#FFF4DB;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B26B00" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v5M12 16v.5"></path></svg></div>
+          <h1 id="w1" style="margin:0;font-size:19px;font-weight:600;line-height:1.3">2 fichiers essaient de sortir du dossier choisi</h1>
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:#3D4552">Ils veulent s'enregistrer en dehors de <strong style="color:#14171C;font-weight:500">Documents\Projet client</strong>, par exemple pour remplacer vos fichiers ou des fichiers du système. C'est un signe typique d'archive piégée.</p>
+        <ul style="margin:0;padding:0;list-style:none;border:1px solid #E3E6EB;border-radius:8px;font-size:12px">
+          <li style="display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid #EEF0F3"><span class="mono">../../Users/Public/demarrage.bat</span><span style="color:#7A4200">remonte hors du dossier</span></li>
+          <li style="display:flex;justify-content:space-between;gap:10px;padding:9px 12px"><span class="mono">C:\Windows\System32\…\hosts</span><span style="color:#7A4200">chemin absolu</span></li>
+        </ul>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="opt"><strong style="font-size:14px;font-weight:500">Extraire seulement les fichiers sûrs</strong><span style="font-size:12px;color:#5B6472">1 238 fichiers. Les 2 fichiers à risque sont ignorés.</span></button>
+          <button class="opt"><strong style="font-size:14px;font-weight:500">Tout extraire, en gardant les fichiers à risque dans le dossier</strong><span style="font-size:12px;color:#5B6472">Ils sont renommés ; la liste vous sera montrée à la fin.</span></button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 24px;background:#F7F8FA;border-top:1px solid #E3E6EB">
+        <span style="flex:1;font-size:12px;line-height:1.4;color:#075A4F">Quel que soit votre choix, rien n'est écrit hors du dossier choisi.</span>
+        <button autofocus style="height:38px;padding:0 22px;border:0;border-radius:8px;background:#14171C;color:#FFFFFF;font:inherit;font-weight:500;font-size:14px;outline:2px solid #0B7A6B;outline-offset:2px">Annuler</button>
+      </div>
+    </div>
+  </div>
+  <div style="width:540px">
+    <p class="step">2 · Pendant l'extraction</p>
+    <div role="dialog" aria-labelledby="w2" style="background:#FFFFFF;border-radius:14px;box-shadow:0 24px 60px rgba(20,23,28,.22);overflow:hidden">
+      <div style="padding:22px 24px 18px;display:flex;flex-direction:column;gap:16px">
+        <div>
+          <p style="margin:0 0 4px;font-size:12px;color:#5B6472">Conflit 1 sur 4</p>
+          <h1 id="w2" style="margin:0;font-size:19px;font-weight:600;line-height:1.3">« budget.xlsx » existe déjà dans ce dossier</h1>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <div style="padding:14px;border:1px solid #E3E6EB;border-radius:10px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:12px;font-weight:600;color:#3D4552">Déjà dans le dossier</span>
+            <span style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">48 Ko</span>
+            <span style="font-size:13px;color:#3D4552">12 déc. 2026, 14:02</span>
+            <span style="display:flex;gap:6px;margin-top:4px"><span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;background:#E3F3F0;color:#075A4F">Plus récent</span><span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;background:#F0F2F5;color:#3D4552">Plus lourd</span></span>
+          </div>
+          <div style="padding:14px;border:1px solid #E3E6EB;border-radius:10px;display:flex;flex-direction:column;gap:6px;background:#F7F8FA">
+            <span style="font-size:12px;font-weight:600;color:#3D4552">Dans l'archive</span>
+            <span style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">41 Ko</span>
+            <span style="font-size:13px;color:#3D4552">3 nov. 2026, 09:15</span>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#14171C"><input type="checkbox" style="width:18px;height:18px;accent-color:#0B7A6B;margin:0">Faire de même pour les 3 autres conflits</label>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 24px;background:#F7F8FA;border-top:1px solid #E3E6EB">
+        <a href="#" style="flex:1;font-size:13px;color:#5B6472">Arrêter l'extraction</a>
+        <button style="height:38px;padding:0 14px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;font-size:14px;color:#14171C">Ignorer</button>
+        <button style="height:38px;padding:0 14px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;font-size:14px;color:#B42318">Remplacer</button>
+        <button autofocus style="height:38px;padding:0 16px;border:0;border-radius:8px;background:#0B7A6B;color:#FFFFFF;font:inherit;font-weight:500;font-size:14px;outline:2px solid #0B7A6B;outline-offset:2px">Garder les deux</button>
+      </div>
+      <p style="margin:0;padding:0 24px 14px;background:#F7F8FA;text-align:right;font-size:12px;color:#5B6472">Le fichier de l'archive deviendra <span class="mono" style="color:#14171C">budget (2).xlsx</span></p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

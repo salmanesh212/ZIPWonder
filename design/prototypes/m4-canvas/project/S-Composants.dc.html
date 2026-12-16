@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Signal — Composants et états</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+.mono{font-family:'IBM Plex Mono',monospace}
+.b{height:36px;padding:0 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:118px;box-sizing:border-box}
+.h{margin:0 0 12px;font-size:15px;font-weight:600}
+.cap{font-size:12px;color:#5B6472}
+.sp{width:12px;height:12px;border-radius:6px;border:2px solid currentColor;border-right-color:transparent;box-sizing:border-box}
+.tooth{position:absolute;left:0;right:0;top:6px;height:6px;background-image:repeating-linear-gradient(90deg,#C3C9D2 0 5px,transparent 5px 10px)}
+</style>
+</helmet>
+<div style="width:1200px;height:900px;box-sizing:border-box;padding:36px 44px;display:flex;flex-direction:column;gap:28px;font-family:'IBM Plex Sans',sans-serif;color:#14171C;background:#FFFFFF;border:1px solid #D5D9E0;border-radius:10px">
+  <div style="display:flex;align-items:center;gap:20px">
+    <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#14171C"></rect><path d="M17 17.5h30M17 46.5h30" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path><path d="M47.12 20.03L19.22 47.00" stroke="#FFFFFF" stroke-width="3.6" stroke-dasharray="3 3"></path><path d="M44.48 17.29L16.58 44.26" stroke="#3CCFB6" stroke-width="3.6" stroke-dasharray="3 3" stroke-dashoffset="3"></path><g transform="translate(38.00 26.20) rotate(46.0)"><rect x="-5" y="-7.5" width="10" height="15" rx="3" fill="#3CCFB6"></rect><rect x="-1.6" y="2" width="3.2" height="3.4" rx="1.2" fill="#14171C"></rect></g></svg>
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.01em">Signal · composants et états</h1>
+      <p class="cap" style="margin:4px 0 0">Thème clair. Chaque composant existe aussi en sombre avec les tokens de DESIGN_TOKENS.md.</p>
+    </div>
+  </div>
+  <section>
+    <h2 class="h">Boutons</h2>
+    <div style="display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:10px 12px;align-items:center">
+      <span></span><span class="cap">Normal</span><span class="cap">Survol</span><span class="cap">Focus clavier</span><span class="cap">Appuyé</span><span class="cap">Désactivé</span><span class="cap">Chargement</span>
+      <span class="cap">Principal</span>
+      <button class="b" style="border:0;background:#14171C;color:#FFFFFF">Compresser</button>
+      <button class="b" style="border:0;background:#2A3038;color:#FFFFFF">Compresser</button>
+      <button class="b" style="border:0;background:#14171C;color:#FFFFFF;outline:2px solid #0B7A6B;outline-offset:2px">Compresser</button>
+      <button class="b" style="border:0;background:#000000;color:#FFFFFF">Compresser</button>
+      <button class="b" disabled style="border:0;background:#14171C;color:#FFFFFF;opacity:.45">Compresser</button>
+      <button class="b" style="border:0;background:#14171C;color:#FFFFFF"><span class="sp"></span>Compression</button>
+      <span class="cap">Accent</span>
+      <button class="b" style="border:0;background:#0B7A6B;color:#FFFFFF">Extraire</button>
+      <button class="b" style="border:0;background:#096A5D;color:#FFFFFF">Extraire</button>
+      <button class="b" style="border:0;background:#0B7A6B;color:#FFFFFF;outline:2px solid #0B7A6B;outline-offset:2px">Extraire</button>
+      <button class="b" style="border:0;background:#075A4F;color:#FFFFFF">Extraire</button>
+      <button class="b" disabled style="border:0;background:#0B7A6B;color:#FFFFFF;opacity:.45">Extraire</button>
+      <button class="b" style="border:0;background:#0B7A6B;color:#FFFFFF"><span class="sp"></span>Analyse</button>
+      <span class="cap">Secondaire</span>
+      <button class="b" style="border:1px solid #848D99;background:#FFFFFF;color:#14171C">Tester</button>
+      <button class="b" style="border:1px solid #848D99;background:#F0F2F5;color:#14171C">Tester</button>
+      <button class="b" style="border:1px solid #848D99;background:#FFFFFF;color:#14171C;outline:2px solid #0B7A6B;outline-offset:2px">Tester</button>
+      <button class="b" style="border:1px solid #848D99;background:#E3E6EB;color:#14171C">Tester</button>
+      <button class="b" disabled style="border:1px solid #848D99;background:#FFFFFF;color:#14171C;opacity:.45">Tester</button>
+      <button class="b" style="border:1px solid #848D99;background:#FFFFFF;color:#14171C"><span class="sp"></span>Test</button>
+      <span class="cap">Destructif</span>
+      <button class="b" style="border:1px solid #848D99;background:#FFFFFF;color:#B42318">Remplacer</button>
+      <button class="b" style="border:1px solid #B42318;background:#FDECEA;color:#B42318">Remplacer</button>
+      <button class="b" style="border:1px solid #848D99;background:#FFFFFF;color:#B42318;outline:2px solid #0B7A6B;outline-offset:2px">Remplacer</button>
+      <button class="b" style="border:1px solid #B42318;background:#F9D7D3;color:#8E1B12">Remplacer</button>
+      <button class="b" disabled style="border:1px solid #848D99;background:#FFFFFF;color:#B42318;opacity:.45">Remplacer</button>
+      <span class="cap">—</span>
+    </div>
+  </section>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px">
+    <section>
+      <h2 class="h">Champs</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px">
+        <label><span class="cap" style="display:block;margin-bottom:6px">Normal</span><span style="display:flex;align-items:center;height:38px;padding:0 12px;border:1px solid #848D99;border-radius:8px;font-size:14px">Projet client<span style="margin-inline-start:auto;color:#5B6472">.zip</span></span></label>
+        <label><span class="cap" style="display:block;margin-bottom:6px">Focus</span><span style="display:flex;align-items:center;height:38px;padding:0 12px;border:1px solid #0B7A6B;border-radius:8px;font-size:14px;outline:2px solid #0B7A6B;outline-offset:1px">Projet client|<span style="margin-inline-start:auto;color:#5B6472">.zip</span></span></label>
+        <label><span class="cap" style="display:block;margin-bottom:6px">Erreur</span><span style="display:flex;align-items:center;height:38px;padding:0 12px;border:1px solid #B42318;border-radius:8px;font-size:14px">Projet:client<span style="margin-inline-start:auto;color:#5B6472">.zip</span></span><span style="display:block;margin-top:6px;font-size:12px;color:#B42318">Le caractère « : » n'est pas permis dans un nom de fichier.</span></label>
+        <label><span class="cap" style="display:block;margin-bottom:6px">Désactivé</span><span style="display:flex;align-items:center;height:38px;padding:0 12px;border:1px solid #D5D9E0;border-radius:8px;font-size:14px;color:#5B6472;background:#F7F8FA">Bureau</span><span style="display:block;margin-top:6px;font-size:12px;color:#5B6472">Indisponible pendant la compression.</span></label>
+      </div>
+    </section>
+    <section>
+      <h2 class="h">Sélection et pastilles</h2>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:18px;align-items:center;font-size:14px">
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="width:18px;height:18px;margin:0;accent-color:#0B7A6B">Cochée</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:18px;height:18px;margin:0;accent-color:#0B7A6B">Vide</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="radio" checked style="width:18px;height:18px;margin:0;accent-color:#0B7A6B">ZIP</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="radio" style="width:18px;height:18px;margin:0;accent-color:#0B7A6B">TAR</label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;font-weight:500;padding:2px 9px;border-radius:10px;background:#E3F3F0;color:#075A4F">Sûre</span>
+          <span style="font-size:12px;font-weight:500;padding:2px 9px;border-radius:10px;background:#FFF4DB;color:#5C3B00">2 à vérifier</span>
+          <span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;background:#FFE7C2;color:#7A4200">Hors dossier</span>
+          <span style="font-size:12px;font-weight:500;padding:2px 9px;border-radius:10px;background:#F0F2F5;color:#3D4552">Renommé</span>
+          <span style="font-size:12px;font-weight:500;padding:2px 9px;border-radius:10px;background:#FDECEA;color:#B42318">Erreur</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section>
+    <h2 class="h">Barre « fermeture éclair »</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px">
+      <div><div role="progressbar" aria-label="Compression" aria-valuenow="62" style="position:relative;height:18px"><div class="tooth"></div><div style="position:absolute;left:0;width:62%;top:5px;height:8px;border-radius:2px;background:#14171C"></div><div style="position:absolute;left:calc(62% - 7px);top:0;width:14px;height:18px;border-radius:4px;background:#0B7A6B"></div></div><p class="cap" style="margin:8px 0 0">Compresser · se ferme · 62 %</p></div>
+      <div><div role="progressbar" aria-label="Extraction" aria-valuenow="40" style="position:relative;height:18px"><div style="position:absolute;left:0;width:40%;top:2px;height:4px;background-image:repeating-linear-gradient(90deg,#0B7A6B 0 5px,transparent 5px 10px)"></div><div style="position:absolute;left:0;width:40%;top:12px;height:4px;background-image:repeating-linear-gradient(90deg,#0B7A6B 5px 10px,transparent 0 5px)"></div><div style="position:absolute;left:40%;right:0;top:5px;height:8px;border-radius:2px;background:#14171C"></div><div style="position:absolute;left:calc(40% - 7px);top:0;width:14px;height:18px;border-radius:4px;background:#0B7A6B"></div></div><p class="cap" style="margin:8px 0 0">Extraire · s'ouvre · 40 %</p></div>
+      <div><div role="progressbar" aria-label="En pause" aria-valuenow="62" style="position:relative;height:18px"><div class="tooth"></div><div style="position:absolute;left:0;width:62%;top:5px;height:8px;border-radius:2px;background:#5B6472"></div><div style="position:absolute;left:calc(62% - 7px);top:0;width:14px;height:18px;border-radius:4px;background:#FFFFFF;border:2px solid #0B7A6B;box-sizing:border-box"></div></div><p class="cap" style="margin:8px 0 0">En pause · curseur en contour</p></div>
+      <div><div role="progressbar" aria-label="Erreur" aria-valuenow="48" style="position:relative;height:18px"><div class="tooth" style="opacity:.5"></div><div style="position:absolute;left:0;width:48%;top:5px;height:8px;border-radius:2px;background:#14171C"></div><div style="position:absolute;left:calc(48% - 7px);top:0;width:14px;height:18px;border-radius:4px;background:#B42318"></div></div><p class="cap" style="margin:8px 0 0;color:#B42318">Erreur · la suite est arrêtée</p></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="h">Notifications</h2>
+    <div style="display:flex;gap:20px">
+      <div role="status" style="display:flex;align-items:center;gap:12px;width:440px;padding:12px 14px;border-radius:10px;background:#14171C;color:#FFFFFF;box-shadow:0 8px 24px rgba(20,23,28,.14);font-size:13px">
+        <span style="width:22px;height:22px;border-radius:11px;background:#3CCFB6;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#06231E" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+        <span style="flex:1">Projet client.zip créé sur le Bureau</span><a href="#" style="color:#3CCFB6;font-weight:600">Afficher</a>
+      </div>
+      <div role="alert" style="display:flex;align-items:center;gap:12px;width:500px;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #F0B4AD;color:#14171C;box-shadow:0 8px 24px rgba(20,23,28,.14);font-size:13px">
+        <span style="width:22px;height:22px;border-radius:11px;background:#FDECEA;color:#B42318;display:flex;align-items:center;justify-content:center;font-weight:700">!</span>
+        <span style="flex:1">factures.zip est incomplet : le fichier semble tronqué.</span><a href="#" style="color:#0B7A6B;font-weight:600">Que faire ?</a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

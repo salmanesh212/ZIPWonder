@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nocturne — Extraction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#F0A93B}a:hover{color:#FFC56E}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.step{margin:0 0 12px 6px;font-size:12px;color:#9AA4B2}
+.opt{display:flex;flex-direction:column;gap:3px;width:100%;padding:13px 16px;border-radius:14px;border:1px solid #3A4350;background:#1D232C;font:inherit;text-align:left;color:#E8ECF2}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:40px;display:flex;gap:40px;justify-content:center;align-items:flex-start;font-family:'Readex Pro',sans-serif;color:#E8ECF2;background:#07090C;border-radius:12px">
+  <div style="width:540px">
+    <p class="step">1 · Avant toute écriture</p>
+    <div role="alertdialog" aria-labelledby="a1" style="border-radius:22px;background:#151A21;border:1px solid #4A2C22;box-shadow:0 0 0 1px #000,0 30px 80px rgba(255,122,107,.10);overflow:hidden">
+      <div style="padding:26px 26px 20px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(180deg,#26181A 0%,#151A21 120px)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF9B8C" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v5M12 16v.5"></path></svg>
+        <h1 id="a1" style="margin:0;font-size:22px;font-weight:500;line-height:1.3">2 fichiers veulent sortir du dossier choisi</h1>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:#C7CED8">Ils essaient de s'enregistrer hors de <span style="color:#E8ECF2">Documents\Projet client</span>, par exemple pour remplacer vos fichiers ou des fichiers du système. C'est un signe typique d'archive piégée.</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="mono" style="padding:8px 12px;border-radius:10px;background:#0D1015;color:#FFD9D2">../../Users/Public/demarrage.bat</span>
+          <span class="mono" style="padding:8px 12px;border-radius:10px;background:#0D1015;color:#FFD9D2">C:\Windows\System32\drivers\etc\hosts</span>
+        </div>
+        <button class="opt"><span style="font-size:14px;font-weight:500">Extraire seulement les fichiers sûrs</span><span style="font-size:12px;color:#9AA4B2">1 238 fichiers ; les 2 à risque sont laissés de côté</span></button>
+        <button class="opt"><span style="font-size:14px;font-weight:500">Tout extraire, à l'intérieur du dossier</span><span style="font-size:12px;color:#9AA4B2">Les fichiers à risque sont renommés et listés à la fin</span></button>
+        <button autofocus style="height:50px;border:0;border-radius:25px;background:#E8ECF2;color:#0D1015;font:inherit;font-weight:500;font-size:15px;outline:2px solid #F0A93B;outline-offset:3px">Annuler</button>
+        <p style="margin:0;text-align:center;font-size:12px;color:#5ED3A6">Rien n'est jamais écrit hors du dossier choisi.</p>
+      </div>
+    </div>
+  </div>
+  <div style="width:540px">
+    <p class="step">2 · Pendant l'extraction</p>
+    <div role="dialog" aria-labelledby="a2" style="border-radius:22px;background:#151A21;border:1px solid #2F3743;overflow:hidden">
+      <div style="padding:26px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;color:#9AA4B2">Conflit 1 sur 4</span><span style="display:flex;gap:4px"><span style="width:18px;height:4px;border-radius:2px;background:#F0A93B"></span><span style="width:18px;height:4px;border-radius:2px;background:#2F3743"></span><span style="width:18px;height:4px;border-radius:2px;background:#2F3743"></span><span style="width:18px;height:4px;border-radius:2px;background:#2F3743"></span></span></div>
+        <h1 id="a2" style="margin:0;font-size:22px;font-weight:500;line-height:1.3">budget.xlsx est déjà là</h1>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch">
+          <div style="padding:16px;border-radius:16px;background:#1D232C;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:12px;color:#9AA4B2">Votre fichier</span>
+            <span style="font-size:28px;font-weight:400;font-variant-numeric:tabular-nums">48 Ko</span>
+            <span style="font-size:13px;color:#C7CED8">12 déc. 2026, 14:02</span>
+            <span style="align-self:flex-start;margin-top:4px;font-size:11px;padding:3px 9px;border-radius:10px;background:#18332A;color:#5ED3A6">plus récent</span>
+          </div>
+          <span style="display:flex;align-items:center;justify-content:center;color:#4A5361;font-size:18px">⇄</span>
+          <div style="padding:16px;border-radius:16px;background:#0D1015;border:1px solid #2F3743;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:12px;color:#9AA4B2">Celui de l'archive</span>
+            <span style="font-size:28px;font-weight:400;font-variant-numeric:tabular-nums">41 Ko</span>
+            <span style="font-size:13px;color:#C7CED8">3 nov. 2026, 09:15</span>
+          </div>
+        </div>
+        <button autofocus style="height:54px;border:0;border-radius:27px;background:#F0A93B;color:#1A1206;font:inherit;font-weight:500;font-size:15px;outline:2px solid #F0A93B;outline-offset:3px">Garder les deux<span style="font-weight:400;opacity:.8"> → budget (2).xlsx</span></button>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <button style="height:44px;border-radius:22px;border:1px solid #3A4350;background:transparent;color:#E8ECF2;font:inherit;font-size:14px">Ignorer</button>
+          <button style="height:44px;border-radius:22px;border:1px solid #5A3530;background:transparent;color:#FF9B8C;font:inherit;font-size:14px">Remplacer le mien</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+          <label style="display:flex;gap:10px;align-items:center;color:#C7CED8"><input type="checkbox" style="width:18px;height:18px;margin:0;accent-color:#F0A93B">Même choix pour les 3 suivants</label>
+          <a href="#" style="color:#9AA4B2">Arrêter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

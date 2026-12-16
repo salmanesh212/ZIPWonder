@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nocturne — Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#F0A93B}a:hover{color:#FFC56E}
+.card{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:#151A21;border:1px solid #232A34;text-decoration:none;color:#E8ECF2}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Readex Pro',sans-serif;color:#E8ECF2;background:#0D1015;border-radius:12px;overflow:hidden;border:1px solid #232A34">
+  <header style="height:56px;flex:none;display:flex;align-items:center;gap:16px;padding:0 8px 0 20px">
+    <div style="display:flex;align-items:center;gap:10px;width:220px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#F0A93B"></rect><path d="M8 8.5h12L8 19.5h12" fill="none" stroke="#1A1206" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="font-weight:500;font-size:16px;letter-spacing:.01em">ZipWonder</span>
+    </div>
+    <button style="flex:1;max-width:460px;margin:0 auto;height:36px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #2A313C;border-radius:18px;background:#151A21;font:inherit;font-size:13px;color:#9AA4B2">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="flex:1;text-align:left">Que voulez-vous faire ?</span><span style="font-size:11px;color:#9AA4B2">Ctrl K</span>
+    </button>
+    <div style="display:flex;width:220px;justify-content:flex-end">
+      <button aria-label="Réduire" style="width:44px;height:36px;border:0;background:transparent;color:#9AA4B2">—</button>
+      <button aria-label="Agrandir" style="width:44px;height:36px;border:0;background:transparent;color:#9AA4B2">▢</button>
+      <button aria-label="Fermer" style="width:44px;height:36px;border:0;background:transparent;color:#9AA4B2">✕</button>
+    </div>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 48px 32px;gap:28px;min-height:0">
+    <div style="position:relative;width:300px;height:300px;flex:none;display:flex;align-items:center;justify-content:center">
+      <div style="position:absolute;inset:0;border-radius:150px;border:1px dashed #3A4350"></div>
+      <div style="position:absolute;inset:28px;border-radius:122px;background:radial-gradient(circle at 50% 40%,#2A2418 0%,#151A21 70%);border:1px solid #3B3222"></div>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F0A93B" stroke-width="1.4" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M12 3v2.5M12 7.5V10M12 12v2.5"></path><rect x="10" y="15" width="4" height="3.5" rx="1"></rect></svg>
+        <p style="margin:0;font-size:22px;font-weight:500;line-height:1.25">Déposez ici</p>
+        <p style="margin:0;width:190px;font-size:13px;line-height:1.45;color:#9AA4B2">des fichiers pour les compresser, ou une archive pour l'ouvrir</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px">
+      <button style="height:52px;padding:0 28px;border:0;border-radius:26px;background:#F0A93B;color:#1A1206;font:inherit;font-weight:500;font-size:16px;display:flex;align-items:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5"></path></svg>Compresser</button>
+      <button style="height:52px;padding:0 28px;border:1px solid #4A5361;border-radius:26px;background:#151A21;color:#E8ECF2;font:inherit;font-weight:500;font-size:16px;display:flex;align-items:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 10L4 4M4 9V4h5M14 14l6 6M20 15v5h-5"></path></svg>Extraire</button>
+    </div>
+    <div style="flex:1"></div>
+    <section style="width:100%;max-width:1000px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+        <h2 style="margin:0;font-size:14px;font-weight:500;color:#C7CED8">Reprendre</h2>
+        <span style="font-size:12px;color:#9AA4B2">ZIP et TAR disponibles</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <a href="#" class="card"><span style="font-size:14px;font-weight:500">projet-client.zip</span><span style="font-size:12px;color:#9AA4B2">Téléchargements · hier</span><span style="height:4px;border-radius:2px;margin-top:6px;background:linear-gradient(90deg,#F0A93B 0 62%,#8C9CFF 62% 88%,#5ED3A6 88%)"></span></a>
+        <a href="#" class="card"><span style="font-size:14px;font-weight:500">sauvegarde-photos.tar</span><span style="font-size:12px;color:#9AA4B2">Documents · 9 déc.</span><span style="height:4px;border-radius:2px;margin-top:6px;background:linear-gradient(90deg,#F0A93B 0 91%,#8C9CFF 91%)"></span></a>
+        <a href="#" class="card"><span style="font-size:14px;font-weight:500">factures-2026.zip</span><span style="font-size:12px;color:#9AA4B2">Bureau · 2 déc.</span><span style="height:4px;border-radius:2px;margin-top:6px;background:linear-gradient(90deg,#8C9CFF 0 80%,#5ED3A6 80%)"></span></a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

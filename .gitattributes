@@ -1,0 +1,17 @@
+# Fins de ligne fixées par le dépôt, comme dans .editorconfig : LF partout, CRLF pour les scripts Windows.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Fichiers binaires : jamais convertis ni comparés comme du texte.
+*.png binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.qm binary
+
+# Textes recopiés tels quels (licences tierces) ou figés (SPEC approuvée) : on ne retouche pas leurs espaces.
+src/ui/fonts/OFL.txt -whitespace
+docs/licenses/THIRD_PARTY_NOTICES.md -whitespace
+SPEC.md -whitespace

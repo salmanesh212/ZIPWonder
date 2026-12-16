@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Signal — Progression et résultat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+h1,h2{text-wrap:balance}
+a{color:#0B7A6B}a:hover{color:#075A4F}
+.mono{font-family:'IBM Plex Mono',monospace}
+.step{margin:0 0 10px 4px;font-size:12px;font-weight:600;color:#3D4552}
+</style>
+</helmet>
+<div style="width:1200px;height:760px;box-sizing:border-box;padding:40px;display:flex;gap:40px;align-items:flex-start;justify-content:center;font-family:'IBM Plex Sans',sans-serif;color:#14171C;background:#D9DDE3;border-radius:10px">
+  <div style="width:540px">
+    <p class="step">Progression</p>
+    <div role="dialog" aria-labelledby="p1" style="background:#FFFFFF;border-radius:14px;box-shadow:0 24px 60px rgba(20,23,28,.22);overflow:hidden">
+      <div style="padding:24px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+          <div>
+            <p style="margin:0 0 4px;font-size:12px;color:#5B6472">Compression en cours</p>
+            <h1 id="p1" style="margin:0;font-size:19px;font-weight:600">Projet client.zip</h1>
+          </div>
+          <span style="font-size:40px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1">62<span style="font-size:20px;color:#5B6472"> %</span></span>
+        </div>
+        <div role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progression" style="position:relative;height:18px">
+          <div style="position:absolute;left:0;right:0;top:6px;height:6px;background-image:repeating-linear-gradient(90deg,#C3C9D2 0 5px,transparent 5px 10px)"></div>
+          <div style="position:absolute;left:0;width:62%;top:5px;height:8px;border-radius:2px;background:#14171C"></div>
+          <div style="position:absolute;left:calc(62% - 7px);top:0;width:14px;height:18px;border-radius:4px;background:#0B7A6B;box-shadow:0 1px 3px rgba(20,23,28,.3)"></div>
+        </div>
+        <dl style="margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px">
+          <div><dt style="color:#5B6472;font-size:12px">Fichiers</dt><dd style="margin:2px 0 0;font-weight:500;font-variant-numeric:tabular-nums">774 sur 1 240</dd></div>
+          <div><dt style="color:#5B6472;font-size:12px">Vitesse</dt><dd style="margin:2px 0 0;font-weight:500;font-variant-numeric:tabular-nums">148 Mo/s</dd></div>
+          <div><dt style="color:#5B6472;font-size:12px">Temps restant</dt><dd style="margin:2px 0 0;font-weight:500">environ 12 s</dd></div>
+        </dl>
+        <p style="margin:0;padding:10px 12px;border-radius:8px;background:#F7F8FA;font-size:12px;color:#5B6472;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">En cours : <span class="mono" style="color:#14171C">images/shooting/IMG_4821.jpg</span></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 24px;background:#F7F8FA;border-top:1px solid #E3E6EB">
+        <a href="#" style="flex:1;font-size:13px">Continuer en arrière-plan</a>
+        <button style="height:38px;padding:0 16px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;font-size:14px;color:#14171C">Pause</button>
+        <button style="height:38px;padding:0 16px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;font-size:14px;color:#14171C">Annuler</button>
+      </div>
+    </div>
+    <p style="margin:14px 4px 0;font-size:12px;line-height:1.5;color:#3D4552">La barre est une fermeture éclair qui se ferme pendant la compression et s'ouvre pendant l'extraction. Vitesse et temps restant n'apparaissent que lorsqu'ils sont fiables.</p>
+  </div>
+  <div style="width:540px">
+    <p class="step">Résultat</p>
+    <div role="dialog" aria-labelledby="r1" style="background:#FFFFFF;border-radius:14px;box-shadow:0 24px 60px rgba(20,23,28,.22);overflow:hidden">
+      <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div style="flex:none;width:44px;height:44px;border-radius:22px;background:#0B7A6B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+          <div>
+            <h1 id="r1" style="margin:0;font-size:19px;font-weight:600">Extraction terminée</h1>
+            <p style="margin:2px 0 0;font-size:13px;color:#5B6472">1 237 fichiers dans Documents\Projet client</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid #E3E6EB;font-size:13px">
+          <p style="margin:0;padding:12px 0 6px;font-size:13px;font-weight:600;color:#14171C">À savoir</p>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF0F3"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:4px;background:#B26B00"></span><span style="line-height:1.45"><strong style="font-weight:500">2 fichiers à risque ignorés</strong><br><span class="mono" style="font-size:12px;color:#5B6472">demarrage.bat, hosts</span></span></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF0F3"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:4px;background:#3D4552"></span><span style="line-height:1.45"><strong style="font-weight:500">1 fichier gardé en double</strong><br><span class="mono" style="font-size:12px;color:#5B6472">budget.xlsx → budget (2).xlsx</span></span></div>
+          <div style="display:flex;gap:10px;padding:10px 0"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:4px;background:#0B7A6B"></span><span style="line-height:1.45">Dates d'origine conservées · aucun fichier écrit hors du dossier</span></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 24px;background:#F7F8FA;border-top:1px solid #E3E6EB">
+        <a href="#" style="flex:1;font-size:13px">Voir le rapport complet</a>
+        <button style="height:38px;padding:0 16px;border:1px solid #848D99;border-radius:8px;background:#FFFFFF;font:inherit;font-size:14px;color:#14171C">Fermer</button>
+        <button style="height:38px;padding:0 18px;border:0;border-radius:8px;background:#0B7A6B;color:#FFFFFF;font:inherit;font-weight:500;font-size:14px">Ouvrir le dossier</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

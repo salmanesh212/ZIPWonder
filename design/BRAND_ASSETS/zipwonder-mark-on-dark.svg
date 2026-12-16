@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZipWonder">
+  <rect width="64" height="64" rx="15" fill="#E8ECF1"/>
+  <path d="M17 17.5h30M17 46.5h30" stroke="#14171C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M47.12 20.03L19.22 47.00" stroke="#14171C" stroke-width="3.6" stroke-dasharray="3 3"/>
+  <path d="M44.48 17.29L16.58 44.26" stroke="#0B7A6B" stroke-width="3.6" stroke-dasharray="3 3" stroke-dashoffset="3"/>
+  <g transform="translate(38.00 26.20) rotate(46.0)"><rect x="-5" y="-7.5" width="10" height="15" rx="3" fill="#0B7A6B"/><rect x="-1.6" y="2" width="3.2" height="3.4" rx="1.2" fill="#E8ECF1"/></g>
+</svg>

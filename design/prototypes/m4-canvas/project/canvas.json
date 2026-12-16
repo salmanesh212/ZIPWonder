@@ -1,0 +1,207 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-14T21:00:00Z"
+},
+"title": "ZipWonder — M4 design (Signal retenue)",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1200,
+"h": 760,
+"title": "Signal · Accueil"
+},
+"S-Archive.dc.html": {
+"x": 1280,
+"y": 0,
+"w": 1200,
+"h": 760,
+"title": "Signal · Archive ouverte"
+},
+"S-Compresser.dc.html": {
+"x": 2560,
+"y": 0,
+"w": 1200,
+"h": 760,
+"title": "Signal · Compression"
+},
+"S-Extraire.dc.html": {
+"x": 3840,
+"y": 0,
+"w": 1200,
+"h": 760,
+"title": "Signal · Extraction : chemins dangereux et conflit"
+},
+"S-Progression.dc.html": {
+"x": 5120,
+"y": 0,
+"w": 1200,
+"h": 760,
+"title": "Signal · Progression et résultat"
+},
+"N-Accueil.dc.html": {
+"x": 0,
+"y": 2460,
+"w": 1200,
+"h": 760,
+"title": "Nocturne · Accueil"
+},
+"N-Archive.dc.html": {
+"x": 1280,
+"y": 2460,
+"w": 1200,
+"h": 760,
+"title": "Nocturne · Archive ouverte"
+},
+"N-Compresser.dc.html": {
+"x": 2560,
+"y": 2460,
+"w": 1200,
+"h": 760,
+"title": "Nocturne · Compression"
+},
+"N-Extraire.dc.html": {
+"x": 3840,
+"y": 2460,
+"w": 1200,
+"h": 760,
+"title": "Nocturne · Extraction : chemins dangereux et conflit"
+},
+"N-Progression.dc.html": {
+"x": 5120,
+"y": 2460,
+"w": 1200,
+"h": 760,
+"title": "Nocturne · Progression et résultat"
+},
+"P-Accueil.dc.html": {
+"x": 0,
+"y": 3620,
+"w": 1200,
+"h": 760,
+"title": "Pli · Accueil"
+},
+"P-Archive.dc.html": {
+"x": 1280,
+"y": 3620,
+"w": 1200,
+"h": 760,
+"title": "Pli · Archive ouverte"
+},
+"P-Compresser.dc.html": {
+"x": 2560,
+"y": 3620,
+"w": 1200,
+"h": 760,
+"title": "Pli · Compression"
+},
+"P-Extraire.dc.html": {
+"x": 3840,
+"y": 3620,
+"w": 1200,
+"h": 760,
+"title": "Pli · Extraction : chemins dangereux et conflit"
+},
+"P-Progression.dc.html": {
+"x": 5120,
+"y": 3620,
+"w": 1200,
+"h": 760,
+"title": "Pli · Progression et résultat"
+},
+"S-Accueil-sombre.dc.html": {
+"x": 0,
+"y": 1160,
+"w": 1200,
+"h": 760,
+"title": "Signal · Accueil, thème sombre"
+},
+"S-Archive-sombre.dc.html": {
+"x": 1280,
+"y": 1160,
+"w": 1200,
+"h": 760,
+"title": "Signal · Archive ouverte, thème sombre"
+},
+"S-Palette.dc.html": {
+"x": 2560,
+"y": 1160,
+"w": 1200,
+"h": 760,
+"title": "Signal · Palette de commandes Ctrl K"
+},
+"S-Accueil-RTL.dc.html": {
+"x": 3840,
+"y": 1160,
+"w": 1200,
+"h": 760,
+"title": "Signal · Accueil en arabe (RTL)"
+},
+"S-Composants.dc.html": {
+"x": 5120,
+"y": 1160,
+"w": 1200,
+"h": 900,
+"title": "Signal · Composants et états"
+}
+},
+"order": [
+"Main.dc.html",
+"S-Archive.dc.html",
+"S-Compresser.dc.html",
+"S-Extraire.dc.html",
+"S-Progression.dc.html",
+"S-Accueil-sombre.dc.html",
+"S-Archive-sombre.dc.html",
+"S-Palette.dc.html",
+"S-Accueil-RTL.dc.html",
+"S-Composants.dc.html",
+"N-Accueil.dc.html",
+"N-Archive.dc.html",
+"N-Compresser.dc.html",
+"N-Extraire.dc.html",
+"N-Progression.dc.html",
+"P-Accueil.dc.html",
+"P-Archive.dc.html",
+"P-Compresser.dc.html",
+"P-Extraire.dc.html",
+"P-Progression.dc.html"
+],
+"notes": {
+"t1": {
+"x": 0,
+"y": -300,
+"text": "Signal — direction retenue (validée le 14 déc. 2026)",
+"kind": "title1",
+"maxW": 6320
+},
+"t2": {
+"x": 0,
+"y": 2160,
+"text": "Archive — Nocturne (non retenue)",
+"kind": "title1",
+"maxW": 6320
+},
+"t3": {
+"x": 0,
+"y": 3320,
+"text": "Archive — Pli (non retenue)",
+"kind": "title1",
+"maxW": 6320
+},
+"t4": {
+"x": 0,
+"y": 860,
+"text": "Signal — thème sombre, arabe RTL, palette Ctrl K, composants",
+"kind": "title1",
+"maxW": 6320
+}
+},
+"designSystems": []
+}

@@ -1,0 +1,68 @@
+# CI minimale : compile et teste ZipWonder sous Windows et Linux à chaque push et pull request.
+# Écrite en M5 et complétée en M6 (vcpkg), mais pas encore exécutée : le dépôt GitHub n'existe pas encore.
+# vcpkg est cloné au commit exact de « builtin-baseline » (vcpkg.json) : mêmes versions qu'en local.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  VCPKG_COMMIT: 912a0edc0f3735364dbb855ee0eb6b69418fdf5f
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.3'
+          arch: win64_msvc2022_64
+          cache: true
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: vcpkg (version figée)
+        shell: bash
+        run: |
+          git clone --filter=blob:none https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" checkout "$VCPKG_COMMIT"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.bat" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+      - name: Configurer
+        run: cmake --preset msvc-debug
+      - name: Compiler
+        run: cmake --build --preset msvc-debug
+      - name: Tester
+        run: ctest --preset msvc-debug
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dépendances système
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.3'
+          arch: linux_gcc_64
+          cache: true
+      - name: vcpkg (version figée)
+        run: |
+          git clone --filter=blob:none https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" checkout "$VCPKG_COMMIT"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+      - name: Configurer
+        run: cmake --preset linux-debug
+      - name: Compiler
+        run: cmake --build --preset linux-debug
+      - name: Tester
+        run: ctest --preset linux-debug

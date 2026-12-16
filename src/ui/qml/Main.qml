@@ -1,0 +1,428 @@
+// SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
+// Fenêtre principale de ZipWonder : en-tête (marque, recherche Ctrl K, réglages), accueil ou
+// archive ouverte, et les dialogues des opérations. La barre de titre reste celle du système.
+import QtCore
+import QtQuick
+import QtQuick.Shapes
+import QtQuick.Controls.Basic
+import QtQuick.Dialogs
+import QtQuick.Layouts
+import ZipWonder.Ui
+
+ApplicationWindow {
+    id: window
+    width: 1200
+    height: 760
+    minimumWidth: 560
+    minimumHeight: 480
+    visible: true
+    title: doc.state === "empty" ? "ZipWonder" : doc.fileName + " — ZipWonder"
+    color: Theme.bg
+    font.family: Theme.sans
+
+    LayoutMirroring.enabled: Language.rtl
+    LayoutMirroring.childrenInherit: true
+
+    property bool progressInBackground: false
+    property string pendingDestination: ""
+    property bool pendingCreatedFolder: false
+    property int pendingConflicts: 0
+    property alias toast: toast
+
+    ArchiveDocument {
+        id: doc
+        objectName: "doc"
+        onOpened: (path) => RecentArchives.add(path, formatName, flaggedCount)
+    }
+    Operation {
+        id: op
+        objectName: "op"
+        onFinished: {
+            window.progressInBackground = false
+            if (op.kind === "create" && op.outcome === "success" && doc.state === "empty")
+                draft.clear()
+            resultDialog.open()
+        }
+    }
+    CreateDraft { id: draft; objectName: "draft" }
+
+    Settings {
+        id: prefs
+        category: "display"
+        property string theme: "system"
+        property string language: ""
+        property real textScale: 1.0
+        property bool reducedMotion: false
+    }
+    Component.onCompleted: {
+        Palette.mode = prefs.theme
+        Language.code = prefs.language
+        Theme.textScale = prefs.textScale
+        Theme.reducedMotion = prefs.reducedMotion
+    }
+
+    // ------------------------------------------------------------ actions
+    function openPath(path) {
+        const kind = Formats.classify(path)
+        if (kind === "unsupported") {
+            toast.show(qsTr("Ce format n'est pas pris en charge dans cette version. Formats disponibles : %1.").arg(Formats.supportedList), "warn")
+            return
+        }
+        doc.open(path)
+    }
+    function chooseArchive() { openDialog.open() }
+    function compressFiles() { filesDialog.adding = false; filesDialog.open() }
+    function compressFolder() { folderForCreate.adding = false; folderForCreate.open() }
+    function startCompress(urls, adding) {
+        if (adding)
+            draft.addInputs(urls)
+        else
+            draft.setInputs(urls)
+        if (!createDialog.opened)
+            createDialog.open()
+    }
+    function routeDrop(urls, preferExtract) {
+        if (op.busy) {
+            toast.show(qsTr("Une opération est déjà en cours. Attendez la fin ou annulez-la."))
+            return
+        }
+        if (urls.length === 1) {
+            const path = Desktop.toLocal(urls[0])
+            const kind = Formats.classify(path)
+            if (kind === "supported" && !Desktop.isDirectory(path)) {
+                doc.open(path)
+                return
+            }
+            if (kind === "unsupported") {
+                toast.show(qsTr("Ce format n'est pas pris en charge dans cette version. Formats disponibles : %1.").arg(Formats.supportedList), "warn")
+                return
+            }
+            if (preferExtract) {
+                toast.show(qsTr("Ce fichier n'est pas une archive que ZipWonder sait ouvrir. Déposez-le sur « Compresser » pour en faire une archive."))
+                return
+            }
+        }
+        startCompress(urls, false)
+    }
+    function extract() {
+        if (!doc.canExtract || op.busy)
+            return
+        extractDialog.prepare()
+        extractDialog.open()
+    }
+    function runExtract(destination, createdFolder, conflicts, policy) {
+        if (createdFolder && !Desktop.makeFolder(destination)) {
+            toast.show(qsTr("Impossible de créer le dossier de destination. Choisissez un autre emplacement."), "warn")
+            return
+        }
+        window.progressInBackground = false
+        op.startExtract(doc.path, destination, policy, conflicts, createdFolder)
+    }
+    function test() {
+        if (doc.canTest && !op.busy) {
+            window.progressInBackground = false
+            op.startTest(doc.path, doc.totalSize)
+        }
+    }
+    function runCreate() {
+        window.progressInBackground = false
+        op.startCreate(draft.inputs, draft.outputPath, draft.formatKey, draft.level)
+    }
+
+    readonly property var commandList: [
+        { id: "open", label: qsTr("Ouvrir une archive…"), hint: "Ctrl O", icon: "openFolder" },
+        { id: "compressFiles", label: qsTr("Compresser des fichiers…"), hint: "Ctrl N", icon: "compress" },
+        { id: "compressFolder", label: qsTr("Compresser un dossier…"), hint: "Ctrl Maj N", icon: "folder" },
+        { id: "extract", label: qsTr("Extraire l'archive…"), hint: "Ctrl E", icon: "extract", enabled: doc.canExtract && !op.busy },
+        { id: "test", label: qsTr("Tester l'archive"), hint: "Ctrl T", icon: "test", enabled: doc.canTest && !op.busy },
+        { id: "flagged", label: qsTr("Voir les éléments à vérifier"), hint: "", icon: "shieldAlert", enabled: doc.flaggedCount > 0 },
+        { id: "close", label: qsTr("Fermer l'archive"), hint: "Ctrl W", icon: "close", enabled: doc.state !== "empty" },
+        { id: "theme", label: Palette.dark ? qsTr("Passer au thème clair") : qsTr("Passer au thème sombre"), hint: "", icon: Palette.dark ? "sun" : "moon" },
+        { id: "settings", label: qsTr("Réglages (thème, langue, taille du texte)"), hint: "Ctrl ,", icon: "settings" }
+    ]
+    function runCommand(id) {
+        switch (id) {
+        case "open": chooseArchive(); break
+        case "compressFiles": compressFiles(); break
+        case "compressFolder": compressFolder(); break
+        case "extract": extract(); break
+        case "test": test(); break
+        case "flagged": doc.showFlagged(); break
+        case "close": doc.close(); break
+        case "theme": setTheme(Palette.dark ? "light" : "dark"); break
+        case "settings": settings.open(); break
+        }
+    }
+    function setTheme(mode) { Palette.mode = mode; prefs.theme = mode }
+
+    Shortcut { sequence: "Ctrl+K"; onActivated: commandPalette.open() }
+    Shortcut { sequences: [StandardKey.Open]; onActivated: window.chooseArchive() }
+    Shortcut { sequences: [StandardKey.New]; onActivated: window.compressFiles() }
+    Shortcut { sequence: "Ctrl+Shift+N"; onActivated: window.compressFolder() }
+    Shortcut { sequence: "Ctrl+E"; onActivated: window.extract() }
+    Shortcut { sequence: "Ctrl+T"; onActivated: window.test() }
+    Shortcut { sequence: "Ctrl+W"; enabled: doc.state !== "empty" && !op.busy; onActivated: doc.close() }
+    Shortcut { sequence: "Ctrl+,"; onActivated: settings.open() }
+
+    // ------------------------------------------------------------ en-tête
+    header: Rectangle {
+        implicitHeight: 56
+        color: Theme.surface
+        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.line }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 16
+            anchors.rightMargin: 12
+            spacing: 12
+            AbstractButton {
+                id: brand
+                Layout.preferredWidth: brandRow.implicitWidth
+                Layout.fillHeight: true
+                focusPolicy: Qt.TabFocus
+                enabled: doc.state !== "empty" && !op.busy
+                Accessible.name: qsTr("Accueil")
+                onClicked: doc.close()
+                contentItem: RowLayout {
+                    id: brandRow
+                    spacing: 10
+                    Image {
+                        source: Theme.dark ? "qrc:/zipwonder/brand/zipwonder-mark-on-dark.svg" : "qrc:/zipwonder/brand/zipwonder-mark.svg"
+                        sourceSize: Qt.size(28, 28)
+                        Accessible.ignored: true
+                    }
+                    Label {
+                        horizontalAlignment: Text.AlignLeft
+                        text: "ZipWonder"
+                        font.family: "IBM Plex Sans"
+                        font.pixelSize: 16
+                        font.weight: Font.DemiBold
+                        color: Theme.ink
+                        visible: window.width > 640
+                    }
+                }
+                background: FocusRing { target: brand }
+            }
+            Item { Layout.fillWidth: true; Layout.minimumWidth: 8 }
+            AbstractButton {
+                id: searchBox
+                Layout.preferredWidth: Math.min(520, window.width - 360)
+                Layout.minimumWidth: 160
+                Layout.preferredHeight: 36
+                hoverEnabled: true
+                focusPolicy: Qt.StrongFocus
+                Accessible.name: qsTr("Rechercher une action ou un fichier (Ctrl K)")
+                onClicked: commandPalette.open()
+                background: Rectangle {
+                    radius: Theme.rMd
+                    color: searchBox.hovered ? Theme.sunken : Theme.bg
+                    border.width: 1
+                    border.color: Theme.line
+                    FocusRing { target: searchBox }
+                }
+                contentItem: RowLayout {
+                    spacing: 10
+                    Icon { name: "search"; size: 16; color: Theme.muted; Layout.leftMargin: 12 }
+                    Label {
+                        horizontalAlignment: Text.AlignLeft
+                        Layout.fillWidth: true
+                        text: doc.state === "ready" ? qsTr("Rechercher dans %1…").arg(doc.fileName) : qsTr("Rechercher une action, un fichier…")
+                        font.family: Theme.sans
+                        font.pixelSize: Theme.small
+                        color: Theme.muted
+                        elide: Text.ElideRight
+                    }
+                    KeyHint { keys: "Ctrl K"; Layout.rightMargin: 8 }
+                }
+            }
+            Item { Layout.fillWidth: true; Layout.minimumWidth: 8 }
+            // Opération qui continue en arrière-plan.
+            AbstractButton {
+                id: backgroundChip
+                visible: op.busy && window.progressInBackground
+                Layout.preferredHeight: 32
+                Layout.preferredWidth: chipRow.implicitWidth + 24
+                hoverEnabled: true
+                Accessible.name: qsTr("Afficher la progression")
+                onClicked: window.progressInBackground = false
+                background: Rectangle { radius: 16; color: backgroundChip.hovered ? Theme.line : Theme.sunken; FocusRing { target: backgroundChip } }
+                contentItem: RowLayout {
+                    id: chipRow
+                    spacing: 8
+                    Item {
+                        Layout.leftMargin: 12
+                        implicitWidth: 14
+                        implicitHeight: 14
+                        // Anneau de progression : fond gris, arc vert-bleu proportionnel à l'avancement.
+                        Shape {
+                            anchors.fill: parent
+                            preferredRendererType: Shape.CurveRenderer
+                            ShapePath {
+                                strokeColor: Theme.line; strokeWidth: 2; fillColor: "transparent"
+                                PathAngleArc { centerX: 7; centerY: 7; radiusX: 6; radiusY: 6; startAngle: 0; sweepAngle: 360 }
+                            }
+                            ShapePath {
+                                strokeColor: Theme.accent; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap
+                                PathAngleArc {
+                                    centerX: 7; centerY: 7; radiusX: 6; radiusY: 6; startAngle: -90
+                                    sweepAngle: 360 * Math.max(0, Math.min(1, op.fraction))
+                                }
+                            }
+                        }
+                    }
+                    Label {
+                        horizontalAlignment: Text.AlignLeft
+                        text: (op.kind === "create" ? qsTr("Compression") : op.kind === "test" ? qsTr("Vérification") : qsTr("Extraction"))
+                              + (op.fraction >= 0 ? " · " + Fmt.percent(op.fraction) : "")
+                        font.family: Theme.sans
+                        font.pixelSize: Theme.caption
+                        font.weight: Font.DemiBold
+                        color: Theme.ink
+                    }
+                }
+            }
+            IconButton {
+                iconName: Theme.dark ? "sun" : "moon"
+                label: Theme.dark ? qsTr("Thème clair") : qsTr("Thème sombre")
+                onClicked: window.setTheme(Theme.dark ? "light" : "dark")
+            }
+            IconButton {
+                iconName: "settings"
+                label: qsTr("Réglages")
+                onClicked: settings.open()
+            }
+        }
+    }
+
+    // ------------------------------------------------------------ contenu
+    StackLayout {
+        anchors.fill: parent
+        currentIndex: doc.state === "empty" ? 0 : 1
+        HomeScreen {
+            onCompressFiles: window.compressFiles()
+            onCompressFolder: window.compressFolder()
+            onOpenArchive: window.chooseArchive()
+            onOpenRecent: (path) => window.openPath(path)
+            onDroppedForCompress: (urls) => window.startCompress(urls, false)
+            onDroppedForExtract: (urls) => window.routeDrop(urls, true)
+        }
+        ArchiveScreen {
+            id: archiveScreen
+            doc: doc
+            operationBusy: op.busy
+            onExtractRequested: window.extract()
+            onTestRequested: window.test()
+            onChooseAnother: window.chooseArchive()
+        }
+    }
+
+    // Dépôt n'importe où dans la fenêtre (en dehors des deux zones de l'accueil).
+    DropArea {
+        anchors.fill: parent
+        z: -1
+        keys: ["text/uri-list"]
+        onDropped: (drop) => { window.routeDrop(drop.urls, false); drop.accept() }
+    }
+
+    Toast { id: toast }
+
+    // ------------------------------------------------------------ dialogues système
+    FileDialog {
+        id: openDialog
+        title: qsTr("Ouvrir une archive")
+        nameFilters: Formats.openFilters
+        currentFolder: Desktop.toUrl(Desktop.documentsFolder())
+        onAccepted: window.openPath(Desktop.toLocal(selectedFile))
+    }
+    FileDialog {
+        id: filesDialog
+        property bool adding: false
+        title: qsTr("Choisir les fichiers à compresser")
+        fileMode: FileDialog.OpenFiles
+        onAccepted: window.startCompress(selectedFiles, adding)
+    }
+    FolderDialog {
+        id: folderForCreate
+        property bool adding: false
+        title: qsTr("Choisir le dossier à compresser")
+        onAccepted: window.startCompress([selectedFolder], adding)
+    }
+    FolderDialog {
+        id: createDestination
+        title: qsTr("Enregistrer l'archive dans")
+        onAccepted: draft.folder = Desktop.toLocal(selectedFolder)
+    }
+    FolderDialog {
+        id: extractDestination
+        title: qsTr("Extraire dans")
+        onAccepted: extractDialog.folder = Desktop.toLocal(selectedFolder)
+    }
+
+    // ------------------------------------------------------------ dialogues ZipWonder
+    ExtractDialog {
+        id: extractDialog
+        objectName: "extractDialog"
+        doc: doc
+        onChooseFolder: { extractDestination.currentFolder = Desktop.toUrl(folder); extractDestination.open() }
+        onConfirmed: (destination, createdFolder, conflicts) => {
+            window.pendingDestination = destination
+            window.pendingCreatedFolder = createdFolder
+            window.pendingConflicts = conflicts
+            if (doc.unsafeCount > 0) {
+                unsafeDialog.destination = destination
+                unsafeDialog.open()
+            } else {
+                window.runExtract(destination, createdFolder, conflicts, "cancel")
+            }
+        }
+    }
+    UnsafeDialog {
+        id: unsafeDialog
+        objectName: "unsafeDialog"
+        doc: doc
+        onDecided: (policy) => window.runExtract(window.pendingDestination, window.pendingCreatedFolder, window.pendingConflicts, policy)
+    }
+    CreateDialog {
+        id: createDialog
+        objectName: "createDialog"
+        draft: draft
+        onAddFiles: { filesDialog.adding = true; filesDialog.open() }
+        onAddFolder: { folderForCreate.adding = true; folderForCreate.open() }
+        onChooseFolder: { createDestination.currentFolder = Desktop.toUrl(draft.folder); createDestination.open() }
+        onConfirmed: window.runCreate()
+    }
+    ProgressDialog {
+        id: progressDialog
+        objectName: "progressDialog"
+        op: op
+        visible: op.busy && op.state !== "conflict" && !window.progressInBackground
+        onSendToBackground: window.progressInBackground = true
+    }
+    ConflictDialog {
+        id: conflictDialog
+        objectName: "conflictDialog"
+        op: op
+        visible: op.state === "conflict"
+    }
+    ResultDialog {
+        id: resultDialog
+        objectName: "resultDialog"
+        op: op
+        onClosed: op.reset()
+    }
+    CommandPalette {
+        id: commandPalette
+        objectName: "commandPalette"
+        actions: window.commandList
+        doc: doc
+        onRun: (id) => window.runCommand(id)
+        onReveal: (key) => doc.reveal(key)
+    }
+    SettingsPopup {
+        id: settings
+        objectName: "settings"
+        onThemePicked: (mode) => window.setTheme(mode)
+        onLanguagePicked: (code) => { Language.code = code; prefs.language = code }
+        onScalePicked: (scale) => { Theme.textScale = scale; prefs.textScale = scale }
+        onMotionPicked: (reduced) => { Theme.reducedMotion = reduced; prefs.reducedMotion = reduced }
+    }
+}
