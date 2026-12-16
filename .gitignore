@@ -44,9 +44,6 @@ zipwonder-analysis/
 /src/ui/fr
 /src/ui/SOURCE_LANGUAGE
 
-# Scripts locaux (build.ps1, setup-frago.ps1…) : gardés en local, non versionnés.
-/scripts/
-
 # Fichiers sensibles supplémentaires : certificats, clés, identifiants, jetons.
 *.pem
 *.crt
@@ -74,3 +71,31 @@ secrets*.json
 *.db
 *.dmp
 *.mdmp
+
+# Archives : jamais versionnées (archives piégées interdites, brief §14 ; les tests les fabriquent à la volée).
+*.zip
+*.tar
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+
+# Paquets et binaires produits (MSIX signés, exécutables).
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.exe
+*.dll
+*.pdb
+
+# Réglages locaux de Claude Code et sauvegardes.
+.claude/settings.local.json
+*.bak
+*.orig
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
