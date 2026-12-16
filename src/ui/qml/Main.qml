@@ -29,10 +29,25 @@ ApplicationWindow {
     property int pendingConflicts: 0
     property alias toast: toast
 
+    // Action venue de l'Explorateur (M8) : "compress", "extractHere", "extractTo" ; vide sinon.
+    // La fenêtre se ferme d'elle-même quand l'action est finie sans rien à signaler.
+    property string shellAction: ""
+    property var shellQueue: []
+    property bool shellWaitingForArchive: false
+
     ArchiveDocument {
         id: doc
         objectName: "doc"
         onOpened: (path) => RecentArchives.add(path, formatName, flaggedCount)
+        onStateChanged: {
+            if (!window.shellWaitingForArchive || (state !== "ready" && state !== "error"))
+                return
+            window.shellWaitingForArchive = false
+            if (state === "ready")
+                window.startShellExtract()
+            else
+                window.shellAction = ""  // l'écran d'erreur reste affiché, avec la cause et l'action possible
+        }
     }
     Operation {
         id: op
@@ -41,6 +56,13 @@ ApplicationWindow {
             window.progressInBackground = false
             if (op.kind === "create" && op.outcome === "success" && doc.state === "empty")
                 draft.clear()
+            // Depuis l'Explorateur, un succès sans rien à signaler (seulement des notes « ok ») ne
+            // demande aucun clic de plus. Le moindre fichier renommé, ignoré ou en double affiche le bilan.
+            if (window.shellAction !== "" && op.outcome === "success" && op.notes.every(n => n.tone === "ok")) {
+                op.reset()
+                window.continueShellTask()
+                return
+            }
             resultDialog.open()
         }
     }
@@ -69,6 +91,58 @@ ApplicationWindow {
             return
         }
         doc.open(path)
+    }
+    // Menu contextuel de l'Explorateur (appelé par main.cpp, voir launch_request.h).
+    function runShellTask(action, paths) {
+        if (paths.length === 0)
+            return
+        if (action === "open") {
+            openPath(paths[0])
+            return
+        }
+        window.shellAction = action
+        if (action === "compress") {
+            startCompress(paths, false)
+            return
+        }
+        window.shellQueue = paths.slice()
+        nextShellExtract()
+    }
+    function continueShellTask() {
+        if (window.shellAction === "extractHere" || window.shellAction === "extractTo")
+            nextShellExtract()
+        else if (window.shellAction !== "")
+            Qt.quit()
+    }
+    function nextShellExtract() {
+        const queue = window.shellQueue.slice()
+        if (queue.length === 0) {
+            Qt.quit()
+            return
+        }
+        const path = queue.shift()
+        window.shellQueue = queue
+        if (Formats.classify(path) !== "supported" || Desktop.isDirectory(path)) {
+            window.shellAction = ""  // on s'arrête : le message reste visible
+            toast.show(qsTr("Ce format n'est pas pris en charge dans cette version. Formats disponibles : %1.").arg(Formats.supportedList), "warn")
+            return
+        }
+        window.shellWaitingForArchive = true
+        doc.open(path)
+    }
+    function startShellExtract() {
+        const parent = Desktop.parentFolder(doc.path)
+        const here = window.shellAction === "extractHere"
+        const destination = here ? parent : parent + "/" + Desktop.freeFolderName(parent, Desktop.archiveBaseName(doc.path))
+        window.pendingDestination = destination
+        window.pendingCreatedFolder = !here
+        window.pendingConflicts = here ? doc.countConflicts(parent) : 0
+        if (doc.unsafeCount > 0) {
+            unsafeDialog.destination = destination
+            unsafeDialog.open()
+        } else {
+            window.runExtract(destination, !here, window.pendingConflicts, "cancel")
+        }
     }
     function chooseArchive() { openDialog.open() }
     function compressFiles() { filesDialog.adding = false; filesDialog.open() }
@@ -380,6 +454,8 @@ ApplicationWindow {
         objectName: "unsafeDialog"
         doc: doc
         onDecided: (policy) => window.runExtract(window.pendingDestination, window.pendingCreatedFolder, window.pendingConflicts, policy)
+        // « Annuler » depuis l'Explorateur : cette archive est laissée de côté, on passe à la suivante.
+        onClosed: Qt.callLater(() => { if (window.shellAction !== "" && !op.busy && op.state === "idle") window.continueShellTask() })
     }
     CreateDialog {
         id: createDialog
@@ -389,6 +465,8 @@ ApplicationWindow {
         onAddFolder: { folderForCreate.adding = true; folderForCreate.open() }
         onChooseFolder: { createDestination.currentFolder = Desktop.toUrl(draft.folder); createDestination.open() }
         onConfirmed: window.runCreate()
+        // « Annuler » sur une compression demandée depuis l'Explorateur : on referme ZipWonder.
+        onClosed: Qt.callLater(() => { if (window.shellAction === "compress" && !op.busy && op.state === "idle") Qt.quit() })
     }
     ProgressDialog {
         id: progressDialog
@@ -407,7 +485,11 @@ ApplicationWindow {
         id: resultDialog
         objectName: "resultDialog"
         op: op
-        onClosed: op.reset()
+        onClosed: {
+            op.reset()
+            if (window.shellAction !== "")
+                window.continueShellTask()
+        }
     }
     CommandPalette {
         id: commandPalette

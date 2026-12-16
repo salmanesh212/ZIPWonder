@@ -1,0 +1,5 @@
+; Fonctions exportées par la DLL du menu contextuel (serveur COM en processus).
+LIBRARY
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE

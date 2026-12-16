@@ -119,6 +119,11 @@ All images come from the compiled application, in French, English and Arabic, li
 | ![Create](design/screenshots/m7/en-light-06-compresser.png) | ![Arabic home](design/screenshots/m7/ar-light-01-accueil.png) |
 
 ## Architecture
+<p align="center">
+  <img src="docs/architecture/zipwonder-architecture.svg" alt="ZipWonder architecture: the Qt Quick UI starts a job on a worker thread; services detect the format, plan every entry, then SafeWriter writes only safe entries into the destination folder" width="100%">
+</p>
+<p align="center"><sub>From a click to a safely extracted file. Each box is traced to the source code (commit 70b40ff).</sub></p>
+
 ```
 src/app          entry point (ZipWonder.exe)
 src/ui           Qt Quick module ZipWonder.Ui: screens, dialogs, "Signal" design system

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
+// Copyright (c) 2026 Mohamed Salmane SHAME. Tous droits réservés.
+// Fichier généré par CMake depuis shell/windows/CMakeLists.txt : ne pas modifier à la main.
+// Les mêmes identifiants sont écrits dans le manifeste du paquet MSIX et dans le registre (repli).
+#pragma once
+
+#define ZW_CLSID_COMPRESS "@ZW_CLSID_COMPRESS@"
+#define ZW_CLSID_EXTRACT_HERE "@ZW_CLSID_EXTRACT_HERE@"
+#define ZW_CLSID_EXTRACT_TO "@ZW_CLSID_EXTRACT_TO@"
+#define ZW_CLSID_OPEN "@ZW_CLSID_OPEN@"

@@ -28,6 +28,9 @@ zw_add_test(tst_qml_smoke GUI SOURCES ui/tst_qml_smoke.cpp
 # M7 : contrôleurs de l'interface (document, opérations, création, formats, mise en forme).
 zw_add_test(tst_ui_controllers GUI SOURCES ui/tst_ui_controllers.cpp support/archive_builder.h
             LIBS zw_ui zw_formats Qt6::Quick)
+# M8 : ligne de commande et actions venues de l'Explorateur, dans la vraie fenêtre.
+zw_add_test(tst_shell_launch GUI SOURCES ui/tst_shell_launch.cpp support/archive_builder.h
+            LIBS zw_ui zw_uiplugin zw_formats Qt6::Quick Qt6::QuickControls2)
 # Outil de captures d'écran de l'application réelle (pas un test CTest) :
 #   zw_screens.exe design/screenshots/m7
 qt_add_executable(zw_screens ui/zw_screens.cpp support/archive_builder.h)
