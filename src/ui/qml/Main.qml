@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Fenêtre principale de ZipWonder : en-tête (marque, recherche Ctrl K, réglages), accueil ou
-// archive ouverte, et les dialogues des opérations. La barre de titre reste celle du système.
+// archive ouverte, et les dialogues des opérations. Sous Windows (M8), l'en-tête prend la place de la
+// barre de titre : les boutons réduire, agrandir et fermer restent ceux de Windows (dispositions
+// d'ancrage au survol, accessibilité), seuls le titre et le fond du système disparaissent.
 import QtCore
 import QtQuick
 import QtQuick.Shapes
@@ -22,6 +24,15 @@ ApplicationWindow {
 
     LayoutMirroring.enabled: Language.rtl
     LayoutMirroring.childrenInherit: true
+
+    // Barre de titre intégrée : seulement avec le vrai rendu Windows (pas en rendu hors écran des tests).
+    readonly property bool integratedTitleBar: Qt.platform.pluginName === "windows"
+    // Largeur des trois boutons de Windows 11 (3 × 46 px), toujours à droite, même en arabe.
+    readonly property int captionReserve: integratedTitleBar ? 138 : 0
+    flags: integratedTitleBar
+           ? (Qt.Window | Qt.ExpandedClientAreaHint | Qt.NoTitleBarBackgroundHint | Qt.CustomizeWindowHint
+              | Qt.WindowMinMaxButtonsHint | Qt.WindowCloseButtonHint | Qt.WindowSystemMenuHint)
+           : Qt.Window
 
     property bool progressInBackground: false
     property string pendingDestination: ""
@@ -243,10 +254,26 @@ ApplicationWindow {
         implicitHeight: 56
         color: Theme.surface
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.line }
+        // Le fond de l'en-tête sert de barre de titre : glisser déplace la fenêtre, double-clic l'agrandit.
+        // Ces gestes ne prennent jamais la main sur un bouton de l'en-tête.
+        DragHandler {
+            enabled: window.integratedTitleBar
+            target: null
+            grabPermissions: PointerHandler.ApprovesTakeOverByAnything
+            onActiveChanged: if (active) window.startSystemMove()
+        }
+        TapHandler {
+            enabled: window.integratedTitleBar
+            gesturePolicy: TapHandler.DragThreshold
+            grabPermissions: PointerHandler.ApprovesTakeOverByAnything
+            onDoubleTapped: window.visibility === Window.Maximized ? window.showNormal() : window.showMaximized()
+        }
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 16
-            anchors.rightMargin: 12
+            // Les marges sont inversées par la mise en miroir de l'arabe ; la réserve des boutons de
+            // Windows, elle, reste du côté droit de l'écran.
+            anchors.leftMargin: 16 + (Language.rtl ? window.captionReserve : 0)
+            anchors.rightMargin: 12 + (Language.rtl ? 0 : window.captionReserve)
             spacing: 12
             AbstractButton {
                 id: brand
@@ -279,7 +306,7 @@ ApplicationWindow {
             Item { Layout.fillWidth: true; Layout.minimumWidth: 8 }
             AbstractButton {
                 id: searchBox
-                Layout.preferredWidth: Math.min(520, window.width - 360)
+                Layout.preferredWidth: Math.min(520, window.width - 360 - window.captionReserve)
                 Layout.minimumWidth: 160
                 Layout.preferredHeight: 36
                 hoverEnabled: true

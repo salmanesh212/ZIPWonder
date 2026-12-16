@@ -56,7 +56,39 @@ Pour lancer l'application sans l'installer, Qt doit être dans le `PATH` :
 $env:PATH = "C:\Qt\6.10.3\msvc2022_64\bin;$env:PATH"; .\build\msvc-release\ZipWonder.exe
 ```
 
-Le déploiement autonome (`windeployqt`, installateur MSIX) arrive au jalon M8.
+## Paquet Windows et menu contextuel (M8)
+
+La compilation Windows produit aussi :
+- `ZipWonderShell.dll`, la DLL du menu contextuel (`shell/windows/`, sans Qt) ;
+- `build/<preset>/package/AppxManifest.xml`, le manifeste du paquet sparse ;
+- `build/<preset>/zipwonder-ids.json`, les identifiants utilisés par les scripts.
+
+Les identifiants COM, le nom du paquet et l'éditeur sont fixés une seule fois dans `cmake/ZwShellIds.cmake`.
+Le nom de l'éditeur doit être identique au sujet du certificat.
+
+```powershell
+.\packaging\windows\New-ZipWonderDevCertificate.ps1                   # une fois : certificat de développement (ADR-0007)
+.\packaging\windows\Build-ZipWonderPackage.ps1 -Preset msvc-release   # dossier complet + ZipWonder.msix signé
+```
+
+Le dossier préparé est `build\msvc-release\stage\ZipWonder\`. Il contient le programme, Qt (déployé par
+`windeployqt`), les licences et les scripts `Install-ZipWonder.ps1` et `Uninstall-ZipWonder.ps1`.
+L'installation et ses essais se font **dans la VM** : voir `docs/testing/VM_M8.md` et ADR-0008.
+
+Deux tests couvrent le menu sans rien enregistrer dans Windows :
+- `tst_shell_logic` : quelles entrées sont montrées, leurs titres en trois langues, et le passage des
+  chemins jusqu'à ZipWonder (espaces, guillemets, arabe, sélections trop longues) ;
+- `tst_shell_com` : la vraie DLL, chargée comme le fait l'Explorateur. Le test vérifie les entrées, puis un
+  clic sur « Extraire vers », qui lance le vrai `ZipWonder.exe` avec un profil de test séparé
+  (`ZIPWONDER_TEST_PROFILE`).
+
+L'icône `assets/icons/zipwonder.ico` est produite à partir du logo SVG par un outil, compilé seulement
+sur demande :
+
+```powershell
+cmake --preset msvc-debug -DZW_BUILD_TOOLS=ON; cmake --build build/msvc-debug --target zw_make_icon
+.\build\msvc-debug\zw_make_icon.exe design\BRAND_ASSETS\zipwonder-mark-16.svg design\BRAND_ASSETS\zipwonder-mark.svg assets\icons\zipwonder.ico
+```
 
 ## Traductions
 
@@ -81,7 +113,9 @@ $env:PATH = "C:\Qt\6.10.3\msvc2022_64\bin;$env:PATH"; .\build\msvc-debug\zw_scre
 ## Linux
 
 Les préréglages `linux-debug` et `linux-asan` existent, et la CI les utilise. Ils n'ont pas encore été
-exécutés sur une vraie machine Linux (jalon M9).
+exécutés sur une vraie machine Linux. Dans WSL (Ubuntu 24.04), il faut d'abord installer le compilateur
+et les bibliothèques système (`sudo apt-get install build-essential cmake ninja-build pkg-config
+libgl1-mesa-dev libxkbcommon-dev libfontconfig1-dev libegl1`), puis Qt 6.10.3 pour Linux (jalon M9).
 
 ## Journaux
 

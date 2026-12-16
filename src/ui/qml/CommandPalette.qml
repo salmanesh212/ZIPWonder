@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Palette de commandes (Ctrl K) : actions disponibles et, si une archive est ouverte, fichiers
 // qu'elle contient. Flèches pour choisir, Entrée pour lancer, Échap pour fermer.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Effects
@@ -99,7 +100,7 @@ Popup {
             }
             KeyHint { keys: "Échap" }
         }
-        Rectangle { Layout.fillWidth: true; height: 1; color: Theme.line }
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.line }
         ListView {
             id: results
             Layout.fillWidth: true

@@ -148,8 +148,9 @@ CMake ≥ 3.24, vcpkg. Details in [docs/development/BUILD.md](docs/development/B
 .\scripts\build.ps1 -Preset msvc-asan      # with AddressSanitizer
 ```
 
-The test suite has 12 suites (formats, security planner, safe extraction, jobs, robustness against damaged
-archives, UI controllers, QML smoke test, palette contrast). All pass in Debug, Release and ASan on Windows.
+The test suite has 15 suites (formats, security planner, safe extraction, jobs, robustness against damaged
+archives, UI controllers, QML smoke test, palette contrast, command-line launch, context-menu logic, and the
+real context-menu DLL). All pass in Debug, Release and ASan on Windows.
 Linux presets exist but have not been compiled yet.
 
 ## Project layout
@@ -157,15 +158,19 @@ Linux presets exist but have not been compiled yet.
 design/     direction, tokens, components, brand assets, mock-ups, real screenshots
 docs/       architecture, decisions (ADR), development guides, licences
 src/        application source (see Architecture)
+shell/      Windows context-menu DLL (no Qt)
+packaging/  Windows sparse package manifest, signing, install and uninstall scripts
 tests/      automated tests
 scripts/    build script
 SPEC.md     approved behavioural specification
 ```
 
 ## Roadmap
+- **Windows 11 integration (M8)**: built and tested on the development PC (context-menu DLL, sparse
+  package, per-user install scripts, integrated title bar). Still to do: tests in the Windows VM
+  (`docs/testing/VM_M8.md`).
+
 Not implemented yet:
-- **Windows 11 integration (M8)**: *Compress with ZipWonder* and *Extract here* in the new context menu,
-  with a legacy-menu fallback; installer; custom title bar.
 - **Linux (M9)**: AppImage / Flatpak, Nautilus, Dolphin and Nemo integration.
 - File preview, update checking, encrypted archives.
 - More formats (7z, RAR reading) only after licence and origin checks.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Panneau « Élément sélectionné » : nom enregistré tel quel, raison du signalement en phrases
 // simples, puis les propriétés. En bas : le bilan de l'analyse.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -177,7 +178,7 @@ Rectangle {
         }
 
         // Bilan de l'analyse.
-        Rectangle { Layout.fillWidth: true; Layout.bottomMargin: 12; height: 1; color: Theme.line }
+        Rectangle { Layout.fillWidth: true; Layout.bottomMargin: 12; Layout.preferredHeight: 1; color: Theme.line }
         RowLayout {
             Layout.fillWidth: true
             spacing: 8

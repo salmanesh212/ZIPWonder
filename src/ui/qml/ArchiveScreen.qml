@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Écran d'archive : barre d'actions, arborescence, liste des éléments (les entrées à risque
 // portent une pastille), panneau « Élément sélectionné » et barre d'état.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -224,7 +225,7 @@ Item {
                             Accessible.role: Accessible.TreeItem
                             Accessible.name: name
                             Accessible.selected: current
-                            onClicked: screen.doc.folders.activate(index)
+                            onClicked: screen.doc.folders.activate(node.index)
                             background: Rectangle {
                                 radius: Theme.rSm
                                 color: node.current ? Theme.surface : node.hovered ? Qt.alpha(Theme.surface, 0.6) : "transparent"
@@ -270,7 +271,7 @@ Item {
                         visible: screen.doc.flaggedCount > 0
                         Layout.fillWidth: true
                         Layout.topMargin: 14
-                        height: 34
+                        Layout.preferredHeight: 34
                         hoverEnabled: true
                         focusPolicy: Qt.StrongFocus
                         Accessible.name: qsTr("À vérifier : %n élément(s)", "", screen.doc.flaggedCount)
@@ -335,11 +336,12 @@ Item {
                     Repeater {
                         model: screen.doc.breadcrumb
                         RowLayout {
+                            id: crumb
                             required property string modelData
                             required property int index
                             spacing: 2
                             Icon {
-                                visible: index > 0
+                                visible: crumb.index > 0
                                 name: "chevronRight"
                                 mirrorInRtl: true
                                 size: 12
@@ -351,11 +353,11 @@ Item {
                                 implicitHeight: 28
                                 leftPadding: 6
                                 rightPadding: 6
-                                text: modelData
-                                enabled: index < screen.doc.breadcrumb.length - 1 && !screen.doc.flaggedView
+                                text: crumb.modelData
+                                enabled: crumb.index < screen.doc.breadcrumb.length - 1 && !screen.doc.flaggedView
                                 opacity: 1
-                                font.weight: index === screen.doc.breadcrumb.length - 1 ? Font.DemiBold : Font.Normal
-                                onClicked: screen.doc.goToCrumb(index)
+                                font.weight: crumb.index === screen.doc.breadcrumb.length - 1 ? Font.DemiBold : Font.Normal
+                                onClicked: screen.doc.goToCrumb(crumb.index)
                             }
                         }
                     }

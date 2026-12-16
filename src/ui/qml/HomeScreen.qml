@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Accueil : deux grandes actions côte à côte, reliées par une fermeture éclair (Compresser à
 // gauche, fermée ; Extraire à droite, ouverte), puis les archives récentes.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -154,11 +155,12 @@ Item {
                             Repeater {
                                 model: Math.max(0, Math.ceil(actions.height / 8))
                                 Item {
+                                    id: tooth
                                     required property int index
                                     width: 18
                                     height: 8
-                                    Rectangle { x: 0; width: 10; height: 4; y: index % 2 ? 4 : 0; color: Theme.primary }
-                                    Rectangle { x: 8; width: 10; height: 4; y: index % 2 ? 0 : 4; color: Theme.accent }
+                                    Rectangle { x: 0; width: 10; height: 4; y: tooth.index % 2 ? 4 : 0; color: Theme.primary }
+                                    Rectangle { x: 8; width: 10; height: 4; y: tooth.index % 2 ? 0 : 4; color: Theme.accent }
                                 }
                             }
                         }
@@ -274,7 +276,7 @@ Item {
                     }
                 }
             }
-            Rectangle { visible: RecentArchives.items.length > 0; Layout.fillWidth: true; Layout.topMargin: 8; height: 1; color: Theme.line }
+            Rectangle { visible: RecentArchives.items.length > 0; Layout.fillWidth: true; Layout.topMargin: 8; Layout.preferredHeight: 1; color: Theme.line }
             Repeater {
                 model: RecentArchives.items
                 ItemDelegate {

@@ -2,8 +2,8 @@
 // Barre de progression « fermeture éclair » : le curseur avance, les dents se ferment pendant la
 // compression (closing) et s'ouvrent pendant l'extraction. Sans total connu, le curseur fait des
 // allers-retours lents (immobile si les animations sont réduites).
+pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Controls.Basic
 
 Item {
     id: bar

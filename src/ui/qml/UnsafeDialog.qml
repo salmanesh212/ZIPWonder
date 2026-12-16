@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Avertissement avant toute écriture (SPEC D2) : des entrées veulent sortir du dossier choisi.
 // Le bouton par défaut est « Annuler » ; les deux autres choix n'écrivent jamais hors du dossier.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -47,11 +48,12 @@ ZwDialog {
             Repeater {
                 model: dlg.entries.slice(0, 4)
                 Item {
+                    id: entry
                     required property var modelData
                     required property int index
                     Layout.fillWidth: true
                     implicitHeight: 36
-                    Rectangle { visible: index > 0; width: parent.width; height: 1; color: Theme.line }
+                    Rectangle { visible: entry.index > 0; width: parent.width; height: 1; color: Theme.line }
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 12
@@ -59,7 +61,7 @@ ZwDialog {
                         spacing: 12
                         Label {
                             Layout.fillWidth: true
-                            text: modelData.name
+                            text: entry.modelData.name
                             font.family: Theme.mono
                             font.pixelSize: Theme.monoSize
                             color: Theme.ink
@@ -69,7 +71,7 @@ ZwDialog {
                         }
                         Label {
                             horizontalAlignment: Text.AlignLeft
-                            text: modelData.reason
+                            text: entry.modelData.reason
                             font.family: Theme.sans
                             font.pixelSize: Theme.caption
                             color: Theme.ink2

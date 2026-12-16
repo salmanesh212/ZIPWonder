@@ -136,7 +136,7 @@ class ArchiveDocument : public QObject
     Q_PROPERTY(int safeFileCount READ safeFileCount NOTIFY stateChanged FINAL)
     Q_PROPERTY(QString errorTitle READ errorTitle NOTIFY stateChanged FINAL)
     Q_PROPERTY(QString errorAction READ errorAction NOTIFY stateChanged FINAL)
-    Q_PROPERTY(QObject *folders READ folders CONSTANT FINAL)
+    Q_PROPERTY(zw::ui::FolderTreeModel *folders READ folders CONSTANT FINAL)
     Q_PROPERTY(QObject *entries READ entries CONSTANT FINAL)
     Q_PROPERTY(bool flaggedView READ flaggedView NOTIFY viewChanged FINAL)
     Q_PROPERTY(QString folderTitle READ folderTitle NOTIFY viewChanged FINAL)
@@ -186,7 +186,7 @@ public:
     int safeFileCount() const { return m_safeFiles; }
     QString errorTitle() const { return m_errorTitle; }
     QString errorAction() const { return m_errorAction; }
-    QObject *folders() { return &m_folders; }
+    FolderTreeModel *folders() { return &m_folders; }
     QObject *entries() { return &m_entries; }
     bool flaggedView() const { return m_flaggedView; }
     QString folderTitle() const;

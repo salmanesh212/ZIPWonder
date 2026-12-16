@@ -16,7 +16,10 @@ Q_IMPORT_QML_PLUGIN(ZipWonder_UiPlugin)
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setOrganizationName(QStringLiteral("ZipWonder"));
+    // Tests automatiques (tests/shell/tst_shell_com) : réglages, archives récentes et journaux à part,
+    // pour ne jamais toucher au profil réel de l'utilisateur.
+    const bool testProfile = qEnvironmentVariableIsSet("ZIPWONDER_TEST_PROFILE");
+    QGuiApplication::setOrganizationName(testProfile ? QStringLiteral("ZipWonder-tests") : QStringLiteral("ZipWonder"));
     QGuiApplication::setApplicationName(QStringLiteral("ZipWonder"));
     QGuiApplication::setApplicationVersion(QString::fromLatin1(zw::version::string));
 

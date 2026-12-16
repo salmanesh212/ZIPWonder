@@ -5,7 +5,8 @@ import QtQuick
 Rectangle {
     // Placé dans le fond (background) d'un contrôle : il couvre son parent et s'affiche quand
     // target a le focus clavier.
-    property Item target: parent
+    // Type « var » : la cible peut être un contrôle (qui a visualFocus) ou un simple élément (jamais d'anneau).
+    property var target: parent
     property int baseRadius: Theme.rMd
     anchors.fill: parent
     anchors.margins: -3

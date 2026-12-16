@@ -31,6 +31,16 @@ zw_add_test(tst_ui_controllers GUI SOURCES ui/tst_ui_controllers.cpp support/arc
 # M8 : ligne de commande et actions venues de l'Explorateur, dans la vraie fenêtre.
 zw_add_test(tst_shell_launch GUI SOURCES ui/tst_shell_launch.cpp support/archive_builder.h
             LIBS zw_ui zw_uiplugin zw_formats Qt6::Quick Qt6::QuickControls2)
+if(WIN32)
+    # M8 : logique de la DLL du menu contextuel, et passage des chemins jusqu'à ZipWonder.exe.
+    zw_add_test(tst_shell_logic SOURCES shell/tst_shell_logic.cpp LIBS zw_shell_logic zw_ui shell32)
+    # La vraie DLL, chargée comme par l'Explorateur ; Invoke lance le vrai ZipWonder.exe (hors écran).
+    zw_add_test(tst_shell_com GUI SOURCES shell/tst_shell_com.cpp support/archive_builder.h
+                LIBS zw_formats ole32 shell32)
+    target_include_directories(tst_shell_com PRIVATE "${PROJECT_BINARY_DIR}/shell/windows")
+    target_compile_definitions(tst_shell_com PRIVATE ZW_BUILD_DIR="${PROJECT_BINARY_DIR}")
+    add_dependencies(tst_shell_com zw_shell zipwonder)
+endif()
 # Outil de captures d'écran de l'application réelle (pas un test CTest) :
 #   zw_screens.exe design/screenshots/m7
 qt_add_executable(zw_screens ui/zw_screens.cpp support/archive_builder.h)

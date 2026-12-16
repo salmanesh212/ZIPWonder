@@ -3,8 +3,12 @@
 Ce fichier accompagne ZipWonder. Il reproduit les licences des bibliothèques intégrées à l'exécutable.
 Il est produit à partir des fichiers `copyright` installés par vcpkg (commit `912a0edc`).
 
-- **Qt 6.10.3** (The Qt Company), sous **GNU LGPL v3**, lié dynamiquement (DLL séparées). Le texte de la
-  LGPL v3 et les sources de Qt seront livrés avec l'installateur (jalon M8).
+- **Qt 6.10.3** (The Qt Company), sous **GNU LGPL v3**, lié dynamiquement : les DLL de Qt sont des fichiers
+  séparés, dans le dossier d'installation, que vous pouvez remplacer par votre propre version compatible.
+  Les textes officiels de la LGPL v3 (`LGPL-3.0.txt`) et de la GPL v3 qu'elle complète (`GPL-3.0.txt`) sont
+  livrés dans le dossier `licenses` de l'installation. Le code source de Qt 6.10.3 utilisé est celui publié
+  par The Qt Company (https://download.qt.io/official_releases/qt/6.10/6.10.3/) ; il vous sera aussi fourni
+  sur simple demande au titulaire de ZipWonder, pendant au moins trois ans après la dernière distribution.
 
 ## IBM Plex Sans, Plex Sans Arabic, Plex Mono (SIL Open Font License 1.1)
 

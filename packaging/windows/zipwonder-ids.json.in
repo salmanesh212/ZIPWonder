@@ -1,0 +1,11 @@
+{
+  "packageName": "@ZW_PACKAGE_NAME@",
+  "publisher": "@ZW_PACKAGE_PUBLISHER@",
+  "version": "@ZW_PACKAGE_VERSION@",
+  "clsid": {
+    "compress": "@ZW_CLSID_COMPRESS@",
+    "extractHere": "@ZW_CLSID_EXTRACT_HERE@",
+    "extractTo": "@ZW_CLSID_EXTRACT_TO@",
+    "open": "@ZW_CLSID_OPEN@"
+  }
+}

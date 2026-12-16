@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Contrôle segmenté (choix du format) : segments sur fond creusé, le segment choisi est en relief.
 // model : [{key, label, description}]. Flèches gauche et droite pour changer au clavier.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts

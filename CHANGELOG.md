@@ -4,6 +4,30 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 
 ## [Non publié]
 
+### Ajouté (M8 — intégration Windows, en attente des essais dans la VM)
+- Menu contextuel de Windows 11 : DLL `IExplorerCommand` (`ZipWonderShell.dll`, sans Qt) avec
+  « Compresser avec ZipWonder », « Extraire ici », « Extraire vers « nom » » et « Ouvrir avec ZipWonder ».
+  Les entrées dépendent de la sélection, et leurs titres sont en français, en anglais ou en arabe.
+- Paquet MSIX « sparse » (identité Windows, nouveau menu), avec l'ancien menu (« Afficher plus d'options »)
+  comme solution de repli, par le registre de l'utilisateur.
+- Scripts : certificat de développement, préparation du dossier d'installation (windeployqt, licences),
+  installation et désinstallation pour l'utilisateur courant, sans droits d'administrateur (ADR-0008).
+  « Ouvrir avec » ne change pas l'application par défaut.
+- Ligne de commande : `--compress`, `--extract-here`, `--extract-to`, `--open` et `--list` (fichier de
+  chemins, pour les grandes sélections). Depuis l'Explorateur, ZipWonder se ferme seul quand il n'y a
+  rien à signaler, mais il montre toujours l'avertissement d'une archive piégée.
+- Barre de titre intégrée à l'en-tête sous Windows : glisser pour déplacer, double-clic pour agrandir.
+  Les boutons de Windows et les dispositions d'ancrage sont conservés. En arabe, la place des boutons
+  reste à droite.
+- Icône de l'application (`assets/icons/zipwonder.ico`, 16 à 256 px), informations de version et
+  manifeste de l'exécutable.
+- Texte officiel de la LGPL v3, livré avec Qt.
+- Tests : `tst_shell_launch`, `tst_shell_logic`, `tst_shell_com` (vraie DLL, vrai `ZipWonder.exe`).
+
+### Corrigé (M8)
+- Thème sombre ou clair choisi dans ZipWonder : il est maintenant transmis à Windows. Les boutons de la
+  barre de titre restent lisibles.
+
 ### Modifié (avant M8, 16 décembre 2026)
 - Noms qui visent un flux NTFS caché (« a.txt:secret ») : sous Windows, l'entrée est maintenant ignorée et
   signalée (badge « Flux caché »), au lieu d'être écrite sous le nom « a.txt_secret » (ADR-0006, conforme à D12).

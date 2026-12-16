@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Choix de la destination avant extraction. Par défaut : à côté de l'archive, dans un nouveau
 // dossier qui porte son nom (jamais mélangé à des fichiers existants).
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -27,9 +28,9 @@ ZwDialog {
 
     Label {
         horizontalAlignment: Text.AlignLeft
-        text: doc.unsafeCount > 0
-              ? qsTr("%n fichier(s) seront extraits. Avant d'écrire, ZipWonder vous demandera quoi faire des %1 éléments à risque.", "", doc.safeFileCount).arg(Fmt.number(doc.unsafeCount))
-              : qsTr("%n fichier(s), %1 une fois extraits.", "", doc.fileCount).arg(Fmt.size(doc.totalSize))
+        text: dlg.doc.unsafeCount > 0
+              ? qsTr("%n fichier(s) seront extraits. Avant d'écrire, ZipWonder vous demandera quoi faire des %1 éléments à risque.", "", dlg.doc.safeFileCount).arg(Fmt.number(dlg.doc.unsafeCount))
+              : qsTr("%n fichier(s), %1 une fois extraits.", "", dlg.doc.fileCount).arg(Fmt.size(dlg.doc.totalSize))
         font.family: Theme.sans
         font.pixelSize: Theme.body
         lineHeight: 1.15 * Theme.lineFactor

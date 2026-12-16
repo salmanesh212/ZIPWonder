@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifeste de ZipWonder.exe. Fichier généré par CMake (src/app/CMakeLists.txt).
+     L'élément msix relie l'exécutable à son paquet « sparse » (identité Windows, M8) : ses trois valeurs
+     doivent être identiques au manifeste du paquet (packaging/windows/AppxManifest.xml.in). Sans paquet
+     installé, ZipWonder fonctionne normalement, sans identité. -->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="@PROJECT_VERSION@.0" name="ZipWonder"/>
+  <msix xmlns="urn:schemas-microsoft-com:msix.v1"
+        publisher="@ZW_PACKAGE_PUBLISHER@"
+        packageName="@ZW_PACKAGE_NAME@"
+        applicationId="@ZW_APPLICATION_ID@"/>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 et 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+</assembly>

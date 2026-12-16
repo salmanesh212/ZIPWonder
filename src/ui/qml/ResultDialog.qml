@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Résultat d'une opération : ce qui s'est passé, puis « À savoir » (fichiers ignorés, renommés,
 // gardés en double…) et le détail complet sur demande.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
@@ -33,7 +34,7 @@ ZwDialog {
         visible: dlg.op.notes.length > 0
         Layout.fillWidth: true
         spacing: 0
-        Rectangle { Layout.fillWidth: true; height: 1; color: Theme.line }
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.line }
         Label {
             horizontalAlignment: Text.AlignLeft
             text: qsTr("À savoir")
@@ -47,11 +48,12 @@ ZwDialog {
         Repeater {
             model: dlg.op.notes
             Item {
+                id: note
                 required property var modelData
                 required property int index
                 Layout.fillWidth: true
                 implicitHeight: noteRow.implicitHeight + 20
-                Rectangle { visible: index > 0; width: parent.width; height: 1; color: Theme.line }
+                Rectangle { visible: note.index > 0; width: parent.width; height: 1; color: Theme.line }
                 RowLayout {
                     id: noteRow
                     anchors.left: parent.left
@@ -61,18 +63,18 @@ ZwDialog {
                     Rectangle {
                         Layout.alignment: Qt.AlignTop
                         Layout.topMargin: 6
-                        width: 8
-                        height: 8
+                        Layout.preferredWidth: 8
+                        Layout.preferredHeight: 8
                         radius: 4
-                        color: modelData.tone === "ok" ? Theme.accent : modelData.tone === "warn" ? Theme.warnIcon
-                             : modelData.tone === "danger" ? Theme.danger : Theme.ink2
+                        color: note.modelData.tone === "ok" ? Theme.accent : note.modelData.tone === "warn" ? Theme.warnIcon
+                             : note.modelData.tone === "danger" ? Theme.danger : Theme.ink2
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
                         Label {
                             horizontalAlignment: Text.AlignLeft
-                            text: modelData.title
+                            text: note.modelData.title
                             font.family: Theme.sans
                             font.pixelSize: Theme.small
                             font.weight: Font.Medium
@@ -82,8 +84,8 @@ ZwDialog {
                         }
                         Label {
                             horizontalAlignment: Text.AlignLeft
-                            visible: modelData.detail !== ""
-                            text: modelData.detail
+                            visible: note.modelData.detail !== ""
+                            text: note.modelData.detail
                             font.family: Theme.mono
                             font.pixelSize: Theme.monoSize
                             color: Theme.ink2
@@ -108,6 +110,7 @@ ZwDialog {
         Accessible.role: Accessible.List
         Accessible.name: qsTr("Détail de l'opération")
         delegate: RowLayout {
+            id: line
             required property var modelData
             width: ListView.view.width
             height: 28
@@ -115,7 +118,7 @@ ZwDialog {
             Label {
                 horizontalAlignment: Text.AlignLeft
                 Layout.fillWidth: true
-                text: modelData.name
+                text: line.modelData.name
                 font.family: Theme.mono
                 font.pixelSize: Theme.monoSize
                 color: Theme.ink
@@ -123,7 +126,7 @@ ZwDialog {
             }
             Label {
                 horizontalAlignment: Text.AlignLeft
-                text: modelData.outcome
+                text: line.modelData.outcome
                 font.family: Theme.sans
                 font.pixelSize: Theme.caption
                 color: Theme.ink2

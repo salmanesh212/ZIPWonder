@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 // Indicateur d'attente discret (trois points). Statique si les animations sont réduites.
+pragma ComponentBehavior: Bound
 import QtQuick
 
 Row {
@@ -10,6 +11,7 @@ Row {
     Repeater {
         model: 3
         Rectangle {
+            id: dot
             required property int index
             width: 5
             height: 5
@@ -19,10 +21,10 @@ Row {
             SequentialAnimation on opacity {
                 running: root.visible && !Theme.reducedMotion
                 loops: Animation.Infinite
-                PauseAnimation { duration: index * 160 }
+                PauseAnimation { duration: dot.index * 160 }
                 NumberAnimation { to: 1; duration: 320; easing.type: Easing.OutQuart }
                 NumberAnimation { to: 0.35; duration: 480 }
-                PauseAnimation { duration: (2 - index) * 160 }
+                PauseAnimation { duration: (2 - dot.index) * 160 }
             }
         }
     }

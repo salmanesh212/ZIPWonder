@@ -104,6 +104,14 @@ void Palette::setMode(const QString &mode)
     if (mode == m_mode)
         return;
     m_mode = mode;
+    // Le choix est aussi transmis à Windows : sans cela, avec la barre de titre intégrée (M8), les
+    // boutons réduire, agrandir et fermer resteraient noirs sur l'en-tête sombre, et inversement.
+    if (auto *hints = QGuiApplication::styleHints()) {
+        if (m_mode == QLatin1String("system"))
+            hints->unsetColorScheme();
+        else
+            hints->setColorScheme(m_mode == QLatin1String("dark") ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
+    }
     emit changed();
 }
 
