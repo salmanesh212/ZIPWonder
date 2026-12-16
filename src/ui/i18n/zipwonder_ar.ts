@@ -187,6 +187,10 @@
         <translation>بحث</translation>
     </message>
     <message>
+        <source>Échap</source>
+        <translation>Esc</translation>
+    </message>
+    <message>
         <source>Aucun résultat pour « %1 »</source>
         <translation>لا نتائج لـ «%1»</translation>
     </message>

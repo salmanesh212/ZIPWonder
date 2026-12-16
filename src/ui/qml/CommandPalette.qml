@@ -98,7 +98,7 @@ Popup {
                 Keys.onReturnPressed: cmd.activate(cmd.current)
                 Keys.onEnterPressed: cmd.activate(cmd.current)
             }
-            KeyHint { keys: "Échap" }
+            KeyHint { keys: qsTr("Échap") }
         }
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.line }
         ListView {

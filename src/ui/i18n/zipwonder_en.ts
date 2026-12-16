@@ -167,6 +167,10 @@
         <translation>Search</translation>
     </message>
     <message>
+        <source>Échap</source>
+        <translation>Esc</translation>
+    </message>
+    <message>
         <source>Aucun résultat pour « %1 »</source>
         <translation>No results for “%1”</translation>
     </message>

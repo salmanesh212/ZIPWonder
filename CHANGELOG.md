@@ -27,6 +27,9 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 ### Corrigé (M8)
 - Thème sombre ou clair choisi dans ZipWonder : il est maintenant transmis à Windows. Les boutons de la
   barre de titre restent lisibles.
+- La touche « Échap » de la palette de commandes est traduite (« Esc » en anglais et en arabe).
+- qmllint ne signale plus aucun avertissement (61 avant) : délégués liés à leur composant
+  (`pragma ComponentBehavior: Bound`), tailles fixées par les propriétés de mise en page.
 
 ### Modifié (avant M8, 16 décembre 2026)
 - Noms qui visent un flux NTFS caché (« a.txt:secret ») : sous Windows, l'entrée est maintenant ignorée et

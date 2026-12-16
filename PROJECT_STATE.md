@@ -29,7 +29,6 @@
   paquet refuse de s'exécuter tant qu'il manque.
 - Pas encore d'installateur grand public ni de signature reconnue (avant M10, ADR-0007 et ADR-0008).
 - Aperçu des fichiers et recherche de mises à jour non faits ; le chiffrement reste masqué.
-- qmllint signale des avertissements de style (accès non qualifiés) sans effet à l'exécution.
 - Écrivain sûr Linux/macOS provisoire, jamais compilé (durcissement prévu en M9).
 - Archives chiffrées non prises en charge ; fichiers de plus de 4 Gio non testés.
 - clang-format et clang-tidy ne sont pas installés : le style n'est pas vérifié automatiquement.
