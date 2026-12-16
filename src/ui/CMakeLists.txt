@@ -28,6 +28,7 @@ qt_add_qml_module(zw_ui
         archive_document.h archive_document.cpp
         operation.h operation.cpp
         create_draft.h create_draft.cpp
+        launch_request.h launch_request.cpp
     QML_FILES
         ${zw_qml_style}
         ${zw_qml_screens}

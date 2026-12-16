@@ -3,10 +3,10 @@
 #include "zw/core/logging.h"
 #include "zw/core/version.h"
 #include "language.h"
+#include "launch_request.h"
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QFileInfo>
 #include <QQuickStyle>
 #include <QStandardPaths>
 #include <QtQml/qqmlextensionplugin.h>
@@ -36,11 +36,16 @@ int main(int argc, char *argv[])
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.loadFromModule("ZipWonder.Ui", "Main");
 
-    // « ZipWonder archive.zip » : ouvre l'archive passée en argument (double-clic, Ouvrir avec).
-    const QStringList args = QCoreApplication::arguments();
-    if (args.size() > 1 && !engine.rootObjects().isEmpty()) {
-        const QString path = QFileInfo(args.at(1)).absoluteFilePath();
-        QMetaObject::invokeMethod(engine.rootObjects().first(), "openPath", Q_ARG(QVariant, path));
+    // Action demandée par la ligne de commande : double-clic sur une archive, ou menu contextuel de
+    // l'Explorateur (« Compresser avec ZipWonder », « Extraire ici »…). Voir launch_request.h.
+    const zw::ui::LaunchRequest request = zw::ui::parseLaunchRequest(QCoreApplication::arguments());
+    if (!request.error.isEmpty())
+        qCWarning(zw::log::lcApp) << "Ligne de commande :" << request.error;
+    if (request.action != zw::ui::LaunchRequest::Action::None && !engine.rootObjects().isEmpty()) {
+        // Les chemins ne sont pas journalisés : seulement l'action et le nombre d'éléments.
+        qCInfo(zw::log::lcApp) << "Action" << request.actionName() << "sur" << request.paths.size() << "élément(s)";
+        QMetaObject::invokeMethod(engine.rootObjects().first(), "runShellTask",
+                                  Q_ARG(QVariant, request.actionName()), Q_ARG(QVariant, request.paths));
     }
 
     const int code = QGuiApplication::exec();
