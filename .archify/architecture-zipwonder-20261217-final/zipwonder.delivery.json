@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "45b01cad-2d0a-4035-bcc3-ef0db42d3959",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\zipwonder\\.archify\\architecture-zipwonder-20261217-final\\candidate.json",
+  "output": "C:\\zipwonder\\.archify\\architecture-zipwonder-20261217-final\\zipwonder.html",
+  "specification": {
+    "sha256": "15a8459329290edb572247841e484506b0a4f22ed5462322a5bbd1788977c4ec",
+    "bytes": 8937
+  },
+  "artifact": {
+    "sha256": "d004fc90c465f4f3962cacdf496c1ecd8c239a6335d7ef3b532866b6d3797766",
+    "bytes": 971167
+  }
+}

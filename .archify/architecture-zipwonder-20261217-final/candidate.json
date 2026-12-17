@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ZipWonder architecture: from a click to a safely extracted file",
+    "output": ".archify/architecture-zipwonder-20261217-final/zipwonder.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/salmanesh212/zipwonder.git",
+      "link_mode": "local-only",
+      "revision": "194c781d320cb968712312e169aafd3fc4df36f8"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "drop, click, right-click"
+    },
+    {
+      "id": "qml",
+      "type": "frontend",
+      "label": "Qt Quick UI",
+      "sublabel": "ZipWonder.Ui screens",
+      "sources": [
+        {
+          "path": "src/ui/qml/Main.qml",
+          "line": 65,
+          "end_line": 130
+        }
+      ]
+    },
+    {
+      "id": "controllers",
+      "type": "frontend",
+      "label": "UI controllers",
+      "sublabel": "ArchiveDocument, Operation",
+      "sources": [
+        {
+          "path": "src/ui/archive_document.cpp",
+          "line": 308,
+          "end_line": 340
+        },
+        {
+          "path": "src/ui/operation.cpp",
+          "line": 81,
+          "end_line": 160
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "JobRunner",
+      "sublabel": "one worker thread per job",
+      "sources": [
+        {
+          "path": "src/services/src/job_runner.cpp",
+          "line": 19,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "type": "frontend",
+      "label": "Launch request",
+      "sublabel": "--compress, --extract-to, --list",
+      "sources": [
+        {
+          "path": "src/ui/launch_request.cpp",
+          "line": 51,
+          "end_line": 140
+        },
+        {
+          "path": "src/app/main.cpp",
+          "line": 40,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "frontend",
+      "label": "Explorer menu DLL",
+      "sublabel": "IExplorerCommand, no Qt",
+      "sources": [
+        {
+          "path": "shell/windows/src/explorer_command.cpp",
+          "line": 120,
+          "end_line": 200
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "type": "backend",
+      "label": "Services",
+      "sublabel": "inspect, extract, test, create",
+      "sources": [
+        {
+          "path": "src/services/src/inspect.cpp",
+          "line": 10,
+          "end_line": 53
+        },
+        {
+          "path": "src/services/src/extract.cpp",
+          "line": 22,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Format registry",
+      "sublabel": "detects format by content",
+      "sources": [
+        {
+          "path": "src/formats/src/registry.cpp",
+          "line": 109,
+          "end_line": 161
+        }
+      ]
+    },
+    {
+      "id": "zip",
+      "type": "backend",
+      "label": "ZIP reader/writer",
+      "sublabel": "minizip-ng",
+      "sources": [
+        {
+          "path": "src/formats/src/zip_reader.cpp",
+          "line": 41,
+          "end_line": 60
+        },
+        {
+          "path": "src/formats/src/zip_writer.cpp",
+          "line": 17,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "tar",
+      "type": "backend",
+      "label": "TAR reader/writer",
+      "sublabel": "ZipWonder code, POSIX",
+      "sources": [
+        {
+          "path": "src/formats/src/tar_reader.cpp",
+          "line": 109,
+          "end_line": 130
+        }
+      ]
+    },
+    {
+      "id": "compression",
+      "type": "backend",
+      "label": "Compression streams",
+      "sublabel": "zlib, bzip2",
+      "sources": [
+        {
+          "path": "src/compression/src/compression_device.cpp",
+          "line": 40,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "type": "security",
+      "label": "Extraction plan",
+      "sublabel": "phase 1: no disk write",
+      "tag": "D1, D2, D12",
+      "sources": [
+        {
+          "path": "src/security/src/extraction_plan.cpp",
+          "line": 91,
+          "end_line": 181
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "security",
+      "label": "SafeWriter",
+      "sublabel": "phase 2: temp file, rename",
+      "tag": "D14",
+      "sources": [
+        {
+          "path": "src/security/src/safe_writer_win.cpp",
+          "line": 168,
+          "end_line": 266
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "type": "database",
+      "label": "Archive file",
+      "sublabel": ".zip .tar .tar.gz .tar.bz2",
+      "sources": [
+        {
+          "path": "src/formats/src/zip_reader.cpp",
+          "line": 55,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "dest",
+      "type": "database",
+      "label": "Destination folder",
+      "sublabel": "nothing written outside",
+      "sources": [
+        {
+          "path": "src/security/src/safe_writer_win.cpp",
+          "line": 110,
+          "end_line": 130
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Windows Explorer process",
+      "wraps": [
+        "shell"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "GUI thread",
+      "wraps": [
+        "launch",
+        "qml",
+        "controllers",
+        "runner"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Worker thread",
+      "wraps": [
+        "services",
+        "registry",
+        "zip",
+        "tar",
+        "compression",
+        "planner",
+        "writer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-ui",
+      "from": "user",
+      "to": "qml",
+      "label": "drop / click",
+      "variant": "emphasis"
+    },
+    {
+      "id": "user-shell",
+      "from": "user",
+      "to": "shell",
+      "label": "right-click"
+    },
+    {
+      "id": "shell-launch",
+      "from": "shell",
+      "to": "launch",
+      "label": "starts ZipWonder.exe"
+    },
+    {
+      "id": "launch-ui",
+      "from": "launch",
+      "to": "qml",
+      "label": "opens action screen"
+    },
+    {
+      "id": "ui-ctrl",
+      "from": "qml",
+      "to": "controllers",
+      "label": "open, runExtract"
+    },
+    {
+      "id": "ctrl-runner",
+      "from": "controllers",
+      "to": "runner",
+      "label": "start job"
+    },
+    {
+      "id": "runner-services",
+      "from": "runner",
+      "to": "services",
+      "label": "run on thread",
+      "variant": "emphasis"
+    },
+    {
+      "id": "services-registry",
+      "from": "services",
+      "to": "registry",
+      "label": "detect, createReader"
+    },
+    {
+      "id": "registry-zip",
+      "from": "registry",
+      "to": "zip",
+      "label": "ZIP"
+    },
+    {
+      "id": "registry-tar",
+      "from": "registry",
+      "to": "tar",
+      "label": "TAR family"
+    },
+    {
+      "id": "tar-compression",
+      "from": "tar",
+      "to": "compression",
+      "label": ".gz / .bz2"
+    },
+    {
+      "id": "zip-archive",
+      "from": "zip",
+      "to": "archive",
+      "label": "read"
+    },
+    {
+      "id": "compression-archive",
+      "from": "compression",
+      "to": "archive",
+      "label": "read"
+    },
+    {
+      "id": "services-planner",
+      "from": "services",
+      "to": "planner",
+      "label": "planEntry",
+      "variant": "security"
+    },
+    {
+      "id": "services-writer",
+      "from": "services",
+      "to": "writer",
+      "label": "safe entries only",
+      "variant": "security"
+    },
+    {
+      "id": "writer-dest",
+      "from": "writer",
+      "to": "dest",
+      "label": "temp + rename",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Two-phase extraction",
+      "items": [
+        "Phase 1 plans every entry before any write",
+        "Unsafe archive: nothing written unless the user chooses",
+        "Phase 2 writes each file under a temp name, then renames"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Never created",
+      "items": [
+        "Links, device files, NTFS streams (name:stream)",
+        "Any path outside the chosen folder"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Windows 11 build shown; the POSIX writer is compiled and tested by CI on Linux, Linux app not shipped",
+        "Installer (Inno Setup) registers the menu, Open with and Start menu shortcut"
+      ]
+    }
+  ]
+}
