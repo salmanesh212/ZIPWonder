@@ -92,6 +92,19 @@ ApplicationWindow {
         Language.code = prefs.language
         Theme.textScale = prefs.textScale
         Theme.reducedMotion = prefs.reducedMotion
+        fitToScreen()
+    }
+
+    // Petit écran (vu dans Windows Sandbox, environ 1150 × 570) : la fenêtre de départ ne doit pas
+    // dépasser la zone utilisable, barre des tâches exclue. Le rendu hors écran des tests garde 1200 × 760.
+    function fitToScreen() {
+        if (Qt.platform.pluginName === "offscreen" || Screen.desktopAvailableWidth <= 0)
+            return
+        const margin = 32
+        width = Math.max(minimumWidth, Math.min(width, Screen.desktopAvailableWidth - margin))
+        height = Math.max(minimumHeight, Math.min(height, Screen.desktopAvailableHeight - margin))
+        x = Screen.virtualX + Math.max(0, (Screen.desktopAvailableWidth - width) / 2)
+        y = Screen.virtualY + Math.max(0, (Screen.desktopAvailableHeight - height) / 2)
     }
 
     // ------------------------------------------------------------ actions

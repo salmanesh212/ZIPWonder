@@ -136,6 +136,10 @@
         <translation>1 selected</translation>
     </message>
     <message>
+        <source>Aucun gain de taille</source>
+        <translation>No size saving</translation>
+    </message>
+    <message>
         <source>Taux de compression : %1</source>
         <translation>Compression ratio: %1</translation>
     </message>

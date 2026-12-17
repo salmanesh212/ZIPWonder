@@ -73,7 +73,38 @@ Le nom de l'éditeur doit être identique au sujet du certificat.
 
 Le dossier préparé est `build\msvc-release\stage\ZipWonder\`. Il contient le programme, Qt (déployé par
 `windeployqt`), les licences et les scripts `Install-ZipWonder.ps1` et `Uninstall-ZipWonder.ps1`.
-L'installation et ses essais se font **dans la VM** : voir `docs/testing/VM_M8.md` et ADR-0008.
+L'installation et ses essais se font **dans une VM ou dans Windows Sandbox**, jamais sur le poste de
+développement : voir `docs/testing/VM_M8.md` et ADR-0008.
+
+### Installateur `setup.exe` (M10)
+
+Il faut **Inno Setup 6** (outil gratuit, licence non GPL, ADR-0009), installé à part. Ensuite :
+
+```powershell
+.\packaging\windows\Build-ZipWonderPackage.ps1 -Preset msvc-release -NoSign -Setup
+```
+
+Le résultat est `build\msvc-release\setup\ZipWonder-<version>-setup.exe`. Il installe pour l'utilisateur
+courant, sans droits d'administrateur, puis appelle `Install-ZipWonder.ps1 -InPlace`. Sa désinstallation
+appelle `Uninstall-ZipWonder.ps1 -KeepFiles`. Sans signature reconnue, SmartScreen avertit au lancement et
+les entrées vont dans l'ancien menu.
+
+### Essais dans Windows Sandbox
+
+Il faut la fonctionnalité Windows « Bac à sable Windows » et Python 3. Rien n'est installé sur ce PC :
+
+```powershell
+.\packaging\windows\Build-ZipWonderPackage.ps1 -Preset msvc-release -NoSign
+.\tools\sandbox\Start-SandboxTests.ps1
+```
+
+Le script fabrique les données d'essai dans `build\sandbox\` (dont deux archives piégées, jamais
+versionnées) et ouvre une sandbox sans réseau. Dans la sandbox, il crée et approuve son propre
+certificat, puis installe ZipWonder (ancien menu, puis nouveau menu) et l'essaie. Il désinstalle et
+affiche le bilan ; le code de sortie est le nombre d'échecs. La sandbox reste ouverte pour un essai à la
+main ; la fermer efface tout.
+
+### Tests du menu sans enregistrement
 
 Deux tests couvrent le menu sans rien enregistrer dans Windows :
 - `tst_shell_logic` : quelles entrées sont montrées, leurs titres en trois langues, et le passage des

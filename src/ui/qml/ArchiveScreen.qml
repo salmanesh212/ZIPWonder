@@ -538,7 +538,11 @@ Item {
                         Label {
                             horizontalAlignment: Text.AlignLeft
                             visible: screen.doc.totalSize > 0 && screen.doc.archiveSize > 0
-                            text: qsTr("Taux de compression : %1").arg(Fmt.percent(1 - screen.doc.archiveSize / screen.doc.totalSize))
+                            // Une archive plus grosse que son contenu (petits fichiers) donnerait un taux
+                            // négatif comme « −2 067 % » : on dit simplement qu'il n'y a pas de gain.
+                            text: screen.doc.archiveSize >= screen.doc.totalSize
+                                  ? qsTr("Aucun gain de taille")
+                                  : qsTr("Taux de compression : %1").arg(Fmt.percent(1 - screen.doc.archiveSize / screen.doc.totalSize))
                             font.family: Theme.sans
                             font.pixelSize: Theme.caption
                             color: Theme.ink2

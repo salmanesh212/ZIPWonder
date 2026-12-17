@@ -6,10 +6,11 @@
 #   ...\ZipWonder.msix                 paquet sparse signé (identité Windows, nouveau menu contextuel)
 # Le projet doit déjà être compilé avec ce préréglage (.\scripts\build.ps1 -Preset msvc-release).
 #
-# Usage : .\packaging\windows\Build-ZipWonderPackage.ps1 [-Preset msvc-release] [-NoSign]
+# Usage : .\packaging\windows\Build-ZipWonderPackage.ps1 [-Preset msvc-release] [-NoSign] [-Setup]
 param(
     [string]$Preset = 'msvc-release',
-    [switch]$NoSign   # prépare le dossier sans signer (le paquet ne pourra pas être installé)
+    [switch]$NoSign,  # prépare le dossier sans signer (le paquet ne pourra pas être installé)
+    [switch]$Setup    # produit aussi setup.exe avec Inno Setup 6 (M10)
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -44,9 +45,28 @@ Copy-Item (Join-Path $build 'ZipWonder.exe'), (Join-Path $build 'ZipWonderShell.
 Write-Host '2/4 Bibliothèques Qt (windeployqt)'
 $deploy = Join-Path $env:QT_ROOT_DIR 'bin\windeployqt.exe'
 $mode = if ($Preset -match 'debug|asan') { '--debug' } else { '--release' }
-& $deploy $mode --qmldir (Join-Path $root 'src\ui\qml') --no-system-d3d-compiler --compiler-runtime `
+# Exclus : débogage QML (qmltooling, jamais chez un utilisateur), réseau (ZipWonder n'en utilise pas),
+# OpenGL logiciel et compilateurs de shaders (Qt Quick dessine avec Direct3D 11, fourni par Windows),
+# installateur du runtime Visual C++ (ses DLL sont copiées juste après).
+& $deploy $mode --qmldir (Join-Path $root 'src\ui\qml') --no-compiler-runtime --no-opengl-sw `
+    --no-system-d3d-compiler --no-system-dxc-compiler `
+    --skip-plugin-types 'qmltooling,networkinformation,tls,generic' `
     (Join-Path $stage 'ZipWonder.exe') | Out-Null
 if ($LASTEXITCODE) { throw "windeployqt a échoué ($LASTEXITCODE)" }
+
+# Runtime Visual C++ « local » : ses DLL à côté de ZipWonder.exe, comme Microsoft l'autorise. Ainsi
+# l'installation ne demande ni droits d'administrateur ni installateur séparé.
+if ($mode -eq '--release') {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+    $crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC') -Directory |
+        Where-Object { Test-Path (Join-Path $_.FullName 'x64\Microsoft.VC143.CRT') } |
+        Sort-Object { [version]($_.Name -replace '[^0-9.]', '') } -Descending | Select-Object -First 1
+    if (-not $crt) { throw 'Runtime Visual C++ redistribuable introuvable (VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT).' }
+    Copy-Item (Join-Path $crt.FullName 'x64\Microsoft.VC143.CRT\*.dll') $stage
+} else {
+    Write-Warning 'Préréglage de débogage : runtime Visual C++ non copié (ses DLL de débogage ne sont pas redistribuables).'
+}
 
 Write-Host '3/4 Licences et scripts'
 $lic = New-Item -ItemType Directory -Force (Join-Path $stage 'licenses')
@@ -54,6 +74,9 @@ Copy-Item (Join-Path $licenses 'THIRD_PARTY_NOTICES.md'), (Join-Path $licenses '
 Copy-Item (Join-Path $root 'src\ui\fonts\OFL.txt') (Join-Path $lic 'OFL-IBM-Plex.txt')
 Copy-Item (Join-Path $build 'zipwonder-ids.json') $stage
 Copy-Item (Join-Path $PSScriptRoot 'Install-ZipWonder.ps1'), (Join-Path $PSScriptRoot 'Uninstall-ZipWonder.ps1') $stage
+# Logos du paquet : avec un emplacement externe, Windows les lit dans le dossier d'installation, pas dans
+# le .msix. Sans eux, la barre des tâches montre un carré gris à la place de l'icône (essai en sandbox, M8).
+Copy-Item (Join-Path $package 'Assets') (Join-Path $stage 'Assets') -Recurse
 # Marque qui permet à la désinstallation de vérifier qu'elle supprime bien un dossier ZipWonder.
 Set-Content -Path (Join-Path $stage '.zipwonder-install') -Value 'ZipWonder' -Encoding ASCII
 
@@ -71,6 +94,21 @@ if ($NoSign) {
     & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint /s My $msix | Out-Null
     if ($LASTEXITCODE) { throw "signtool a échoué ($LASTEXITCODE)" }
     Write-Host "Paquet signé avec $($cert.Thumbprint)"
+}
+if ($Setup) {
+    # Installateur grand public (M10, ADR-0009 proposé) : Inno Setup 6, installé à part sur ce poste.
+    $iscc = @(
+        (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
+        (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $iscc) { throw 'Inno Setup 6 introuvable (ISCC.exe) : installez-le pour produire setup.exe.' }
+    $ids = Get-Content (Join-Path $build 'zipwonder-ids.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $version = ($ids.version -split '\.')[0..2] -join '.'
+    $out = Join-Path $build 'setup'
+    & $iscc /Q "/DAppVersion=$version" "/DStageDir=$stage" "/DOutputDir=$out" (Join-Path $PSScriptRoot 'ZipWonder.iss')
+    if ($LASTEXITCODE) { throw "Inno Setup a échoué ($LASTEXITCODE)" }
+    Write-Host "Installateur : $out\ZipWonder-$version-setup.exe (non signé : Windows affichera SmartScreen)"
 }
 Write-Host ''
 Write-Host "Prêt. Pour installer (VM de test) : & '$stage\Install-ZipWonder.ps1'"

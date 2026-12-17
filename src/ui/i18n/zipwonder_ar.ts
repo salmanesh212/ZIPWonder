@@ -156,6 +156,10 @@
         <translation>عنصر واحد محدد</translation>
     </message>
     <message>
+        <source>Aucun gain de taille</source>
+        <translation>لا توفير في الحجم</translation>
+    </message>
+    <message>
         <source>Taux de compression : %1</source>
         <translation>نسبة الضغط: %1</translation>
     </message>

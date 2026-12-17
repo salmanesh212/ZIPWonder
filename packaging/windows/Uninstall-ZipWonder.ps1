@@ -3,8 +3,11 @@
 #
 # Désinstalle ZipWonder de l'utilisateur courant : paquet sparse, entrées de l'ancien menu, « Ouvrir avec »,
 # raccourci, puis le dossier %LOCALAPPDATA%\Programs\ZipWonder (seulement s'il porte la marque d'installation).
-# Usage : & "$env:LOCALAPPDATA\Programs\ZipWonder\Uninstall-ZipWonder.ps1" [-RestartExplorer]
-param([switch]$RestartExplorer)
+# Usage : & "$env:LOCALAPPDATA\Programs\ZipWonder\Uninstall-ZipWonder.ps1" [-RestartExplorer] [-KeepFiles]
+param(
+    [switch]$RestartExplorer,
+    [switch]$KeepFiles   # l'installateur setup.exe (M10) supprime lui-même les fichiers
+)
 $ErrorActionPreference = 'Stop'
 $target = Join-Path $env:LOCALAPPDATA 'Programs\ZipWonder'
 $idsFile = Join-Path $PSScriptRoot 'zipwonder-ids.json'
@@ -31,7 +34,9 @@ if ($RestartExplorer) {
     Stop-Process -Name explorer -Force
     Start-Process explorer.exe
 }
-if (Test-Path (Join-Path $target '.zipwonder-install')) {
+if ($KeepFiles) {
+    Write-Host 'Entrées de ZipWonder retirées de Windows ; les fichiers sont laissés à l''installateur.'
+} elseif (Test-Path (Join-Path $target '.zipwonder-install')) {
     # Le script peut tourner depuis ce dossier : la suppression est confiée à un processus séparé.
     Start-Process -WindowStyle Hidden cmd.exe -ArgumentList '/c', "timeout /t 2 >nul & rmdir /s /q `"$target`""
     Write-Host "ZipWonder est désinstallé ; le dossier $target sera supprimé dans un instant."

@@ -10,28 +10,31 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-early%20development-orange">
-  <img alt="Milestone" src="https://img.shields.io/badge/milestone-M8%20(Windows%20integration)-blue">
+  <img alt="Status" src="https://img.shields.io/badge/status-pre--release%200.1.0-orange">
+  <img alt="Milestone" src="https://img.shields.io/badge/milestone-M10%20(delivery)-blue">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2011-0078D4">
   <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-informational">
   <img alt="Qt 6.10" src="https://img.shields.io/badge/Qt-6.10-41CD52">
   <img alt="Licence" src="https://img.shields.io/badge/licence-proprietary-lightgrey">
 </p>
 
 <p align="center">
-  <img src="design/screenshots/m7/en-light-01-accueil.png" alt="ZipWonder home screen, light theme" width="49%">
-  <img src="design/screenshots/m7/en-dark-02-archive.png" alt="ZipWonder archive browser, dark theme" width="49%">
+  <img src="design/screenshots/m10/en-light-01-accueil.png" alt="ZipWonder home screen, light theme" width="49%">
+  <img src="design/screenshots/m10/en-dark-02-archive.png" alt="ZipWonder archive browser, dark theme" width="49%">
 </p>
 <p align="center"><sub>Real screenshots from the compiled application (not mock-ups).</sub></p>
 
 ---
 
-> **Status: early development.** ZipWonder can open, browse, extract, test and create ZIP, TAR, TAR.GZ
-> and TAR.BZ2 archives from its own interface, on **Windows 11**. It is not packaged yet.
-> Everything listed under [Roadmap](#roadmap) is **not implemented**.
+> **Status: pre-release 0.1.0, Windows only.** ZipWonder can open, browse, extract, test and create ZIP,
+> TAR, TAR.GZ and TAR.BZ2 archives, from its own window or from the Explorer right-click menu, on
+> **Windows 11** (Windows 10 is not tested yet). The installer is not code-signed yet (see [Install](#install)). Linux is
+> **planned**, not implemented. Everything listed under [Roadmap](#roadmap) is **not implemented**.
 
 ## Contents
 - [Why ZipWonder](#why-zipwonder)
 - [Features](#features)
+- [Install](#install)
 - [Supported formats](#supported-formats)
 - [Safe extraction](#safe-extraction)
 - [Screenshots](#screenshots)
@@ -61,6 +64,8 @@ What works today, on Windows 11:
 | Command palette | `Ctrl K` for actions and for searching inside the open archive |
 | Appearance | Light, dark and system themes; text size 100 / 115 / 130 %; reduced motion |
 | Languages | French, English and Arabic with full right-to-left layout (Arabic still needs a native review) |
+| Explorer menu | Right-click: *Compress with ZipWonder*, *Extract here*, *Extract to "name"*, *Open with ZipWonder*; entries depend on the selection (files, folders, several archives) |
+| Windows | *Open with* for .zip, .tar, .tgz, .gz, .bz2 without changing your default app; Start menu shortcut; title bar integrated into the header |
 
 **Keyboard shortcuts**
 
@@ -73,6 +78,18 @@ What works today, on Windows 11:
 | `Ctrl T` | Test the archive |
 | `Ctrl W` | Close the archive |
 | `Ctrl ,` | Settings |
+
+## Install
+ZipWonder installs **for the current user only**, without administrator rights, in
+`%LOCALAPPDATA%\Programs\ZipWonder`.
+
+- **Installer** (`ZipWonder-0.1.0-setup.exe`, built with Inno Setup): adds an entry to *Installed apps*,
+  so it can be removed from Windows Settings. It is **not code-signed yet**, so Windows SmartScreen shows a
+  warning on first launch, and the right-click entries go to the classic menu (*Show more options*).
+- **Scripts** (developers and test machines): `Install-ZipWonder.ps1` / `Uninstall-ZipWonder.ps1` in the
+  prepared folder. With a trusted certificate, the entries go to the new Windows 11 menu (sparse package).
+
+Building both is described in [docs/development/BUILD.md](docs/development/BUILD.md).
 
 ## Supported formats
 Formats are detected from their content, not their extension. The interface only shows what is really
@@ -102,21 +119,23 @@ access, then a **safe write**.
 - **Mark of the Web**: if the archive came from the Internet, every extracted file inherits that mark.
 - Modification times stored in the archive are preserved.
 
-Each of these claims is covered by automated tests (`tests/security/`, `tests/services/`), so far on
-Windows only. ZipWonder is not described as "secure": its protections are only as strong as their tests,
-and archives built to attack it have not yet been replayed in an isolated virtual machine.
+Each of these claims is covered by automated tests (`tests/security/`, `tests/services/`), on Windows
+only. Booby-trapped archives (a path leaving the folder, a hidden NTFS stream) were also opened from the
+real Explorer menu inside **Windows Sandbox**, an isolated throw-away Windows: nothing was written outside
+the folder or before consent ([`tools/sandbox/`](tools/sandbox/)). ZipWonder is still not described as
+"secure": its protections are only as strong as their tests.
 
 ## Screenshots
 All images come from the compiled application, in French, English and Arabic, light and dark
-(66 captures in [`design/screenshots/m7/`](design/screenshots/m7/)).
+(66 captures in [`design/screenshots/m10/`](design/screenshots/m10/)).
 
 | Extract | Unsafe archive warning |
 |---|---|
-| ![Extract dialog](design/screenshots/m7/en-light-03-extraire.png) | ![Unsafe archive warning](design/screenshots/m7/en-light-04-avertissement.png) |
+| ![Extract dialog](design/screenshots/m10/en-light-03-extraire.png) | ![Unsafe archive warning](design/screenshots/m10/en-light-04-avertissement.png) |
 | **Progress** | **Conflict** |
-| ![Progress](design/screenshots/m7/en-dark-07-progression.png) | ![Conflict](design/screenshots/m7/en-dark-08-conflit.png) |
+| ![Progress](design/screenshots/m10/en-dark-07-progression.png) | ![Conflict](design/screenshots/m10/en-dark-08-conflit.png) |
 | **Create an archive** | **Arabic, right to left** |
-| ![Create](design/screenshots/m7/en-light-06-compresser.png) | ![Arabic home](design/screenshots/m7/ar-light-01-accueil.png) |
+| ![Create](design/screenshots/m10/en-light-06-compresser.png) | ![Arabic home](design/screenshots/m10/ar-light-01-accueil.png) |
 
 ## Architecture
 <p align="center">
@@ -151,7 +170,16 @@ CMake ≥ 3.24, vcpkg. Details in [docs/development/BUILD.md](docs/development/B
 The test suite has 15 suites (formats, security planner, safe extraction, jobs, robustness against damaged
 archives, UI controllers, QML smoke test, palette contrast, command-line launch, context-menu logic, and the
 real context-menu DLL). All pass in Debug, Release and ASan on Windows.
-Linux presets exist but have not been compiled yet.
+On Linux (Ubuntu 24.04, GCC), the CI builds the project and runs the 13 non-Windows suites, which pass;
+the application window has not been launched on Linux yet.
+
+Integration tests in Windows Sandbox (install, right-click menu, booby-trapped archives, uninstall; nothing
+is installed on your PC):
+
+```powershell
+.\packaging\windows\Build-ZipWonderPackage.ps1 -Preset msvc-release -NoSign
+.\tools\sandbox\Start-SandboxTests.ps1
+```
 
 ## Project layout
 ```
@@ -159,19 +187,20 @@ design/     direction, tokens, components, brand assets, mock-ups, real screensh
 docs/       architecture, decisions (ADR), development guides, licences
 src/        application source (see Architecture)
 shell/      Windows context-menu DLL (no Qt)
-packaging/  Windows sparse package manifest, signing, install and uninstall scripts
+packaging/  Windows sparse package manifest, installer (Inno Setup), install and uninstall scripts
 tests/      automated tests
+tools/      icon generator, Windows Sandbox integration tests
 scripts/    build script
 SPEC.md     approved behavioural specification
 ```
 
 ## Roadmap
-- **Windows 11 integration (M8)**: built and tested on the development PC (context-menu DLL, sparse
-  package, per-user install scripts, integrated title bar). Still to do: tests in the Windows VM
-  (`docs/testing/VM_M8.md`).
+- **Windows 11 integration (M8)**: done, tested in Windows Sandbox (44 of 44 checks).
+- **Delivery (M10)**: in progress: installer, documentation, screenshots.
 
 Not implemented yet:
-- **Linux (M9)**: AppImage / Flatpak, Nautilus, Dolphin and Nemo integration.
+- **Code signing** (removes the SmartScreen warning, enables the new Windows 11 menu for everyone).
+- **Linux (M9, postponed)**: AppImage / Flatpak, Nautilus, Dolphin and Nemo integration.
 - File preview, update checking, encrypted archives.
 - More formats (7z, RAR reading) only after licence and origin checks.
 

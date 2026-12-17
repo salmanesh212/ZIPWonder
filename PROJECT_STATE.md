@@ -1,39 +1,43 @@
 # État du projet
 
-- **Jalon courant** : M8 — intégration Windows, **réalisé sur le poste, en attente des essais dans la VM**
-  et de la validation du propriétaire (rapport `M8_REPORT.md`, gardé en local).
-- **Dernier jalon validé** : M7 — interface principale, validé le 16 décembre 2026.
-- **Ensuite** : M9 — Linux (compilation, AppImage ou Flatpak, gestionnaires de fichiers).
-- **Jalons précédents** : M6 — moteur, validé ; M5 — fondations, validé le 14 décembre 2026.
+- **Jalon courant** : M10 — livraison, en cours (ADR-0009 proposée, en attente de l'accord du propriétaire).
+- **Dernier jalon validé** : M8 — intégration Windows, validé le 17 décembre 2026 (essayé dans Windows
+  Sandbox, 44 essais sur 44 ; rapport `M8_REPORT.md`, gardé en local).
+- **Ensuite** : **M9 (Linux) est reporté à plus tard** : décision du propriétaire,
+  17 décembre 2026. La v1 sera donc publiée pour Windows seulement, sauf si M9 est repris avant.
+- **Jalons précédents** : M7 — interface principale, validé le 16 décembre 2026 ; M6 — moteur, validé ;
+  M5 — fondations, validé le 14 décembre 2026.
 
 ## Décisions en vigueur
 - Direction visuelle **Signal** (`design/DESIGN_DIRECTION.md`).
 - ADR-0001 Qt Quick · ADR-0002 extraction écrite par ZipWonder · ADR-0003 registre statique ·
   ADR-0004 v1 limitée à ZIP, TAR, gzip et bzip2 · ADR-0005 licence propriétaire provisoire ·
   ADR-0006 flux NTFS ignorés et signalés · ADR-0007 MSIX auto-signé pendant M8 ·
-  ADR-0008 installation par scripts PowerShell pendant M8.
+  ADR-0008 installation par scripts PowerShell pendant M8 · ADR-0009 livraison de la v1 (**proposée**).
 - Titulaire des droits d'auteur : Mohamed Salmane SHAME (fixé le 16 décembre 2026).
-- Dépôt Git **local uniquement** (choix du propriétaire, 16 décembre 2026) : pas de dépôt GitHub pour l'instant.
+- Dépôt GitHub privé `origin`, que le propriétaire est seul à committer et pousser (constaté le 17 décembre
+  2026 : `main` à jour sur `origin`).
 
 ## Limites connues
-- **Aucune sauvegarde hors de ce PC** : le dépôt Git est local. Un disque perdu = projet perdu.
-- La CI est écrite mais n'a jamais tourné : elle a besoin d'un dépôt GitHub.
-- Linux : jamais compilé. Ubuntu 24.04 est présent dans WSL mais sans compilateur (installation à faire par
-  le propriétaire, `sudo` demande son mot de passe).
+- CI GitHub (`.github/workflows/ci.yml`) : vérifiée le 17 décembre 2026, les 3 derniers passages sur `main`
+  réussissent (le dépôt est privé).
+- Linux : **compilé et testé par la CI** (Ubuntu 24.04, GCC, 13 suites sur 13), mais la fenêtre n'a jamais
+  été lancée sous Linux, et il n'y a ni AppImage ni intégration aux gestionnaires de fichiers (M9 reporté).
 - L'arabe a été traduit sans relecteur natif : relecture nécessaire avant publication.
 - Pas encore de tests avec de vrais utilisateurs (critères d'acceptation 7 et 8 de la spécification).
-- Tests d'archives piégées jamais rejoués dans une VM isolée : procédure prête (`docs/testing/VM_M8.md`).
-- Menu contextuel, installation et Narrateur jamais essayés dans Windows : seulement testés sans
-  enregistrement (DLL chargée par les tests). Essais prévus dans la VM.
-- Texte de la GPL v3 manquant dans `docs/licenses/` (gnu.org injoignable depuis ce PC) : la préparation du
-  paquet refuse de s'exécuter tant qu'il manque.
-- Pas encore d'installateur grand public ni de signature reconnue (avant M10, ADR-0007 et ADR-0008).
+- Essais d'installation faits dans **Windows Sandbox** (22621, en anglais, sans réseau), pas dans la VM
+  Hyper-V, qui demande des droits d'administrateur. Archives piégées, vrai menu, installation et
+  désinstallation : réussis. Pas encore essayés : un Windows en français ou en arabe, et 24H2.
+- Narrateur (lecteur d'écran) jamais écouté avec la barre de titre intégrée : à faire par un humain.
+- Installateur `setup.exe` (Inno Setup) écrit mais **jamais compilé** : Inno Setup n'est pas installé sur
+  ce poste. Pas de signature reconnue (ADR-0009, proposée) : alerte SmartScreen et ancien menu.
 - Aperçu des fichiers et recherche de mises à jour non faits ; le chiffrement reste masqué.
-- Écrivain sûr Linux/macOS provisoire, jamais compilé (durcissement prévu en M9).
+- Écrivain sûr POSIX (Linux) provisoire : compilé et testé par la CI sous Linux, durcissement prévu en M9 ;
+  macOS jamais compilé.
 - Archives chiffrées non prises en charge ; fichiers de plus de 4 Gio non testés.
 - clang-format et clang-tidy ne sont pas installés : le style n'est pas vérifié automatiquement.
 
 ## Prochaines actions
-1. Sauvegarde hors de ce PC (dépôt GitHub privé quand le propriétaire le souhaite, ou copie externe).
-2. Compilation Linux dans WSL une fois les outils installés.
-3. M8 (y compris la reprise des tests d'archives piégées dans une VM isolée).
+1. M10 (livraison) : décisions du propriétaire sur la signature, l'installateur, la licence et la
+   publication, puis le travail de livraison.
+2. Plus tard : M9 (Linux) : AppImage, lancement de la fenêtre, gestionnaires de fichiers.

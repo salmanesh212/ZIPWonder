@@ -12,27 +12,33 @@
 #   4. crée un raccourci dans le menu Démarrer.
 # Tout est écrit dans le profil de l'utilisateur (HKCU) et retiré par Uninstall-ZipWonder.ps1.
 #
-# Usage : & .\Install-ZipWonder.ps1 [-LegacyMenu] [-RestartExplorer]
+# Usage : & .\Install-ZipWonder.ps1 [-LegacyMenu] [-RestartExplorer] [-InPlace]
 param(
     [switch]$LegacyMenu,       # n'essaie pas le paquet : ancien menu seulement
-    [switch]$RestartExplorer   # redémarre l'Explorateur pour qu'il voie les nouvelles entrées
+    [switch]$RestartExplorer,  # redémarre l'Explorateur pour qu'il voie les nouvelles entrées
+    [switch]$InPlace           # fichiers déjà copiés (installateur setup.exe, M10) : enregistre seulement
 )
 $ErrorActionPreference = 'Stop'
 $source = $PSScriptRoot
-$target = Join-Path $env:LOCALAPPDATA 'Programs\ZipWonder'
+$target = if ($InPlace) { $PSScriptRoot } else { Join-Path $env:LOCALAPPDATA 'Programs\ZipWonder' }
 $ids = Get-Content (Join-Path $source 'zipwonder-ids.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if (-not (Test-Path (Join-Path $source 'ZipWonder.exe'))) { throw 'Lancez ce script depuis le dossier préparé.' }
-if ((Resolve-Path $source).Path -eq $target) { throw "Ce dossier est déjà l'installation." }
+if (-not $InPlace -and (Resolve-Path $source).Path -eq $target) { throw "Ce dossier est déjà l'installation." }
 
-Write-Host "1/4 Copie vers $target"
-Get-Process ZipWonder -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$target*" } | ForEach-Object {
-    throw 'ZipWonder est ouvert : fermez-le puis relancez.'
+if ($InPlace) {
+    Write-Host "1/4 Fichiers déjà en place dans $target"
+    Get-AppxPackage -Name $ids.packageName -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue
+} else {
+    Write-Host "1/4 Copie vers $target"
+    Get-Process ZipWonder -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$target*" } | ForEach-Object {
+        throw 'ZipWonder est ouvert : fermez-le puis relancez.'
+    }
+    # Retire d'abord l'ancien paquet : il tient la DLL du menu ouverte dans l'Explorateur.
+    Get-AppxPackage -Name $ids.packageName -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force $target | Out-Null
+    robocopy $source $target /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "Copie impossible (robocopy $LASTEXITCODE). Fermez l'Explorateur ou ZipWonder puis réessayez." }
 }
-# Retire d'abord l'ancien paquet : il tient la DLL du menu ouverte dans l'Explorateur.
-Get-AppxPackage -Name $ids.packageName -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force $target | Out-Null
-robocopy $source $target /E /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw "Copie impossible (robocopy $LASTEXITCODE). Fermez l'Explorateur ou ZipWonder puis réessayez." }
 $exe = Join-Path $target 'ZipWonder.exe'
 $dll = Join-Path $target 'ZipWonderShell.dll'
 

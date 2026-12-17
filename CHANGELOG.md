@@ -4,7 +4,21 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 
 ## [Non publié]
 
-### Ajouté (M8 — intégration Windows, en attente des essais dans la VM)
+### Ajouté (M10 — livraison, en cours)
+- Installateur `setup.exe` (Inno Setup 6, `packaging/windows/ZipWonder.iss`) : installation pour
+  l'utilisateur courant sans droits d'administrateur, entrée dans « Applications installées ». Écrit mais
+  pas encore compilé (Inno Setup n'est pas installé sur le poste de développement). ADR-0009, proposée.
+- `Install-ZipWonder.ps1 -InPlace` et `Uninstall-ZipWonder.ps1 -KeepFiles`, utilisés par l'installateur.
+- Essais d'intégration dans Windows Sandbox, rangés dans `tools/sandbox/` (`Start-SandboxTests.ps1`).
+  Les archives piégées sont fabriquées au moment de l'essai, jamais versionnées.
+- Captures authentiques de la version compilée (`design/screenshots/m10/`, 66 images) ; README mis à jour.
+
+### Corrigé (M10)
+- Petit écran : la fenêtre de départ ne dépasse plus la zone utilisable de l'écran et s'ouvre centrée.
+- Une archive plus grosse que son contenu affiche « Aucun gain de taille » au lieu d'un taux négatif
+  (par exemple « −2 067 % »).
+
+### Ajouté (M8 — intégration Windows, essayée dans Windows Sandbox le 17 décembre 2026)
 - Menu contextuel de Windows 11 : DLL `IExplorerCommand` (`ZipWonderShell.dll`, sans Qt) avec
   « Compresser avec ZipWonder », « Extraire ici », « Extraire vers « nom » » et « Ouvrir avec ZipWonder ».
   Les entrées dépendent de la sélection, et leurs titres sont en français, en anglais ou en arabe.
@@ -21,7 +35,10 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
   reste à droite.
 - Icône de l'application (`assets/icons/zipwonder.ico`, 16 à 256 px), informations de version et
   manifeste de l'exécutable.
-- Texte officiel de la LGPL v3, livré avec Qt.
+- Textes officiels de la LGPL v3 et de la GPL v3, livrés avec Qt.
+- Dossier d'installation autonome (81 Mo) : runtime Visual C++ copié à côté du programme, sans les
+  modules inutiles (débogage QML, réseau, OpenGL logiciel, compilateurs de shaders). La DLL du menu
+  contextuel embarque son runtime et ne dépend que de Windows.
 - Tests : `tst_shell_launch`, `tst_shell_logic`, `tst_shell_com` (vraie DLL, vrai `ZipWonder.exe`).
 
 ### Corrigé (M8)
@@ -30,6 +47,11 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 - La touche « Échap » de la palette de commandes est traduite (« Esc » en anglais et en arabe).
 - qmllint ne signale plus aucun avertissement (61 avant) : délégués liés à leur composant
   (`pragma ComponentBehavior: Bound`), tailles fixées par les propriétés de mise en page.
+- Grande sélection depuis l'Explorateur : la liste temporaire de chemins est maintenant supprimée même
+  quand le dossier temporaire s'écrit avec des noms courts « 8.3 » (`C:\Users\WDAGUT~1\…`). Défaut
+  trouvé dans Windows Sandbox ; test `listFileWithShortTempPathIsDeleted`.
+- Icône de la barre des tâches : les logos du paquet sont copiés dans le dossier d'installation, où
+  Windows les cherche pour un paquet sparse. Avant, la barre des tâches montrait un carré gris.
 
 ### Modifié (avant M8, 16 décembre 2026)
 - Noms qui visent un flux NTFS caché (« a.txt:secret ») : sous Windows, l'entrée est maintenant ignorée et

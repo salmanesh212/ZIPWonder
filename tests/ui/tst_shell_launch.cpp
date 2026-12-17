@@ -15,6 +15,13 @@
 #include <QtQml/qqmlextensionplugin.h>
 #include <QtTest>
 
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 Q_IMPORT_QML_PLUGIN(ZipWonder_UiPlugin)
 
 using zw::formats::FormatId;
@@ -142,6 +149,36 @@ private slots:
         QCOMPARE(r.action, LaunchRequest::Action::Compress);
         QCOMPARE(r.paths, (QStringList{one, two}));
         QVERIFY(!QFileInfo::exists(list));
+    }
+
+    // Le dossier temporaire peut être écrit sous sa forme courte « 8.3 » (C:\Users\WDAGUT~1\…) : c'est ce
+    // que la DLL du menu a transmis dans Windows Sandbox. La liste doit quand même être supprimée.
+    void listFileWithShortTempPathIsDeleted()
+    {
+#ifndef Q_OS_WIN
+        QSKIP("noms courts 8.3 : Windows seulement");
+#else
+        const QString longTemp = QDir::cleanPath(m_tmp.filePath(S("dossier temporaire long")));
+        QVERIFY(QDir().mkpath(longTemp));
+        const QByteArray oldTmp = qgetenv("TMP");
+        qputenv("TMP", QDir::toNativeSeparators(longTemp).toLocal8Bit());
+        const auto restore = qScopeGuard([&] { qputenv("TMP", oldTmp); });
+        QCOMPARE(QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).canonicalPath(),
+                 QDir(longTemp).canonicalPath());
+
+        const QString list = QDir(longTemp).filePath(S("zipwonder-liste-test.txt"));
+        const QString one = QDir::cleanPath(m_tmp.filePath(S("a.zip")));
+        QVERIFY(zwtest::writeFile(list, one.toUtf8()));
+        wchar_t shortBuf[MAX_PATH] = {};
+        const DWORD n = GetShortPathNameW(reinterpret_cast<LPCWSTR>(QDir::toNativeSeparators(list).utf16()), shortBuf, MAX_PATH);
+        const QString shortList = QString::fromWCharArray(shortBuf, int(n));
+        if (n == 0 || n >= MAX_PATH || !shortList.contains(QLatin1Char('~')))
+            QSKIP("ce volume ne crée pas de noms courts 8.3");
+
+        const LaunchRequest r = parseLaunchRequest({S("zw"), S("--compress"), S("--list"), shortList});
+        QCOMPARE(r.paths, QStringList{one});
+        QVERIFY2(!QFileInfo::exists(list), qPrintable(shortList));
+#endif
     }
 
     // Une liste hors du dossier temporaire est lue mais jamais supprimée.

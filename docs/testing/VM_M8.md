@@ -7,6 +7,12 @@ et des archives piégées, toutes ouvertes depuis l'Explorateur.
 Rien de ceci ne se fait sur le PC du propriétaire : le certificat de développement doit être approuvé par
 la machine (ADR-0007).
 
+**Windows Sandbox convient aussi.** C'est une VM Windows jetable, sans droits d'administrateur à demander.
+Les essais du 17 décembre 2026 y ont été faits : 44 sur 44 réussis. Deux remarques :
+- L'écran de la sandbox est petit, et le menu contextuel peut y être coupé en bas. Agrandissez la fenêtre
+  de la sandbox avant le clic droit.
+- Avec plusieurs entrées, Windows 11 les regroupe sous un sous-menu « ZipWonder › ». C'est normal.
+
 ## 1. Préparer sur le poste de développement
 
 ```powershell

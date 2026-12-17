@@ -8,11 +8,43 @@
 #include <QSet>
 #include <QStandardPaths>
 
+#include <string>
+
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 namespace zw::ui {
 
 namespace {
 
 constexpr qint64 kMaxListBytes = 16 * 1024 * 1024;  // une liste plus grosse est refusée
+
+// Chemin canonique d'un dossier existant, sous sa forme longue. Sous Windows, un même dossier peut s'écrire
+// avec des noms courts « 8.3 » (C:\Users\WDAGUT~1) ou longs (C:\Users\WDAGUtilityAccount), et
+// canonicalPath() ne les unifie pas : sans cela, deux écritures du même dossier ne seraient pas égales.
+QString longCanonicalDir(const QString &dir)
+{
+    QString path = QDir(dir).canonicalPath();
+#ifdef Q_OS_WIN
+    if (path.isEmpty())
+        return path;
+    const std::wstring in = QDir::toNativeSeparators(path).toStdWString();
+    const DWORD size = GetLongPathNameW(in.c_str(), nullptr, 0);
+    if (size == 0)
+        return path;
+    std::wstring out(size, L'\0');
+    const DWORD n = GetLongPathNameW(in.c_str(), out.data(), size);
+    if (n == 0 || n >= size)
+        return path;
+    out.resize(n);
+    path = QDir::fromNativeSeparators(QString::fromStdWString(out));
+#endif
+    return path;
+}
 
 // Lit un fichier de liste (un chemin par ligne). Le supprime s'il est dans le dossier temporaire :
 // c'est la DLL du menu contextuel qui l'a écrit pour cette seule action.
@@ -29,8 +61,8 @@ bool readList(const QString &file, QStringList &out, QString &error)
     }
     const QString text = QString::fromUtf8(f.readAll());
     f.close();
-    const QString temp = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).canonicalPath();
-    const QString dir = QFileInfo(file).canonicalPath();
+    const QString temp = longCanonicalDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation));
+    const QString dir = longCanonicalDir(QFileInfo(file).absolutePath());
     if (!temp.isEmpty() && dir.compare(temp, Qt::CaseInsensitive) == 0)
         QFile::remove(file);
     for (QString line : text.split(QLatin1Char('\n'))) {
