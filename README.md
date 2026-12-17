@@ -147,7 +147,7 @@ ZipWonder installs **for the current user only**, without administrator rights, 
 
 | | |
 |---|---|
-| **Installer** `ZipWonder-0.1.0-setup.exe` | Inno Setup; adds ZipWonder to *Installed apps* so it can be removed from Windows Settings. Tested in Windows Sandbox: install, menu, *Open with*, uninstall (18 of 18 checks). |
+| **Installer** `ZipWonder-0.1.0-setup.exe` | Inno Setup; adds ZipWonder to *Installed apps* so it can be removed from Windows Settings. Tested in Windows Sandbox: install, menu, *Open with*, uninstall (17 of 17 checks). |
 | **Scripts** (developers, test machines) | `Install-ZipWonder.ps1` / `Uninstall-ZipWonder.ps1` in the prepared folder. |
 
 > [!IMPORTANT]
@@ -209,7 +209,7 @@ Requirements (Windows): Visual Studio 2022 Build Tools (C++), Windows SDK, Qt 6.
 |---|---|---|
 | Unit and integration (15 suites) | formats, extraction planner, safe writer, jobs, damaged archives, UI controllers, QML smoke test, contrast, command line, context-menu logic and the real DLL | pass in Debug, Release and ASan |
 | CI on GitHub | Windows (MSVC) and Linux (Ubuntu 24.04, GCC, 13 non-Windows suites) | passing |
-| Windows Sandbox | real install, Explorer menu, booby-trapped archives, 400-file selection, uninstall | 44 / 44 (scripts), 18 / 18 (setup.exe) |
+| Windows Sandbox | real install, Explorer menu, booby-trapped archives, 400-file selection, uninstall | 44 / 44 (scripts), 17 / 17 (setup.exe) |
 
 Sandbox tests run in a throw-away Windows; nothing is installed on your PC:
 

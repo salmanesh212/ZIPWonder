@@ -2,7 +2,7 @@
 
 - **Jalon courant** : aucun. Les jalons prévus pour Windows sont terminés : v1 `0.1.0` (pré-version).
 - **Dernier jalon validé** : M10 — livraison, validé le 17 décembre 2026 (ADR-0009 acceptée ; `setup.exe`
-  essayé dans Windows Sandbox, 18 essais sur 18 ; rapport `M10_REPORT.md`, gardé en local).
+  essayé dans Windows Sandbox, 17 essais sur 17 ; rapport `M10_REPORT.md`, gardé en local).
   M8 — intégration Windows, validé le 17 décembre 2026 (sandbox, 44 essais sur 44).
 - **Ensuite** : **M9 (Linux) est reporté à plus tard** : décision du propriétaire,
   17 décembre 2026. La v1 sera donc publiée pour Windows seulement, sauf si M9 est repris avant.
@@ -30,7 +30,7 @@
   Hyper-V, qui demande des droits d'administrateur. Archives piégées, vrai menu, installation et
   désinstallation : réussis. Pas encore essayés : un Windows en français ou en arabe, et 24H2.
 - Narrateur (lecteur d'écran) jamais écouté avec la barre de titre intégrée : à faire par un humain.
-- Installateur `setup.exe` (Inno Setup) compilé et essayé dans Windows Sandbox (18 essais sur 18, mode
+- Installateur `setup.exe` (Inno Setup) compilé et essayé dans Windows Sandbox (17 essais sur 17, mode
   silencieux). Pas de signature reconnue (ADR-0009) : alerte SmartScreen et ancien menu.
 - Aperçu des fichiers et recherche de mises à jour non faits ; le chiffrement reste masqué.
 - Écrivain sûr POSIX (Linux) provisoire : compilé et testé par la CI sous Linux, durcissement prévu en M9 ;
