@@ -4,7 +4,11 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 
 ## [Non publié]
 
-### Ajouté (M10 — livraison, en cours)
+## [0.1.0] — 17 décembre 2026 (pré-version, Windows 11)
+
+Première pré-version publiée sur GitHub (dépôt privé), avec `ZipWonder-0.1.0-setup.exe` non signé.
+
+### Ajouté (M10 — livraison)
 - Installateur `setup.exe` (Inno Setup 6, `packaging/windows/ZipWonder.iss`) : installation pour
   l'utilisateur courant sans droits d'administrateur, entrée dans « Applications installées ». Essayé dans
   Windows Sandbox (installation, menu, désinstallation : 17 essais sur 17). ADR-0009, acceptée.

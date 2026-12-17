@@ -41,5 +41,6 @@
 ## Prochaines actions
 1. Avant une diffusion large (hors dépôt privé) : essais avec 3 personnes (critères d'acceptation 7 et 8),
    relecture native de l'arabe, écoute du Narrateur, signature reconnue (ADR-0009).
-2. Publier la pré-version `0.1.0` : seulement sur demande écrite du propriétaire.
+2. Pré-version `v0.1.0` publiée le 17 décembre 2026 sur GitHub (dépôt privé), à la demande du propriétaire :
+   https://github.com/salmanesh212/ZIPWonder/releases/tag/v0.1.0
 3. Plus tard : M9 (Linux) : AppImage, lancement de la fenêtre, gestionnaires de fichiers.
