@@ -8,10 +8,13 @@
 # Prérequis : fonctionnalité Windows « Bac à sable Windows » activée, Python 3, SDK Windows, et un dossier
 # d'installation préparé : .\packaging\windows\Build-ZipWonderPackage.ps1 -Preset msvc-release -NoSign
 #
-# Usage : .\tools\sandbox\Start-SandboxTests.ps1 [-Preset msvc-release] [-TimeoutMinutes 20]
+# Avec -Setup : essaie plutôt l'installateur setup.exe (Build-ZipWonderPackage.ps1 -NoSign -Setup).
+#
+# Usage : .\tools\sandbox\Start-SandboxTests.ps1 [-Preset msvc-release] [-TimeoutMinutes 20] [-Setup]
 param(
     [string]$Preset = 'msvc-release',
-    [int]$TimeoutMinutes = 20
+    [int]$TimeoutMinutes = 20,
+    [switch]$Setup
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -27,6 +30,11 @@ if (Get-Process WindowsSandbox -ErrorAction SilentlyContinue) { throw 'Une sandb
 if (-not (Test-Path (Join-Path $stage 'ZipWonder.msix'))) {
     throw "Dossier d'installation absent : lancez Build-ZipWonderPackage.ps1 -Preset $Preset -NoSign."
 }
+$setupDir = Join-Path $build 'setup'
+if ($Setup -and -not (Get-ChildItem $setupDir -Filter 'ZipWonder-*-setup.exe' -ErrorAction SilentlyContinue)) {
+    throw "setup.exe absent : lancez Build-ZipWonderPackage.ps1 -Preset $Preset -NoSign -Setup."
+}
+$script = if ($Setup) { 'run-setup-test.ps1' } else { 'run-tests.ps1' }
 $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
 $sdk = Get-ChildItem $kits -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'x64\signtool.exe') } |
     Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
@@ -37,7 +45,7 @@ if (Test-Path $work) { Remove-Item -Recurse -Force $work }
 $data = New-Item -ItemType Directory -Force (Join-Path $work 'data')
 $run = New-Item -ItemType Directory -Force (Join-Path $work 'run')
 $results = New-Item -ItemType Directory -Force (Join-Path $work 'results')
-Copy-Item (Join-Path $PSScriptRoot 'run-tests.ps1'), (Join-Path $PSScriptRoot 'com-batch.ps1'), (Join-Path $PSScriptRoot 'ZwCom.cs') $run
+Copy-Item (Join-Path $PSScriptRoot $script), (Join-Path $PSScriptRoot 'com-batch.ps1'), (Join-Path $PSScriptRoot 'ZwCom.cs') $run
 
 Write-Host '2/4 Données d''essai (dont deux archives piégées, jamais versionnées)'
 & python -I (Join-Path $PSScriptRoot 'make_data.py') $data.FullName
@@ -65,8 +73,9 @@ $wsb = @(
     (Map $run.FullName 'C:\zw\run' $true)
     (Map (Join-Path $sdk.FullName 'x64') 'C:\zw\sdk' $true)
     (Map $results.FullName 'C:\zw\results' $false)
+    $(if ($Setup) { Map $setupDir 'C:\zw\setup' $true })
     '  </MappedFolders>'
-    '  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\zw\run\run-tests.ps1</Command></LogonCommand>'
+    "  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\zw\run\$script</Command></LogonCommand>"
     '</Configuration>'
 ) -join "`r`n"
 $wsbFile = Join-Path $work 'zipwonder-essais.wsb'

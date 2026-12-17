@@ -6,11 +6,11 @@ Format inspiré de « Keep a Changelog ». Versions selon le « versionnage sém
 
 ### Ajouté (M10 — livraison, en cours)
 - Installateur `setup.exe` (Inno Setup 6, `packaging/windows/ZipWonder.iss`) : installation pour
-  l'utilisateur courant sans droits d'administrateur, entrée dans « Applications installées ». Écrit mais
-  pas encore compilé (Inno Setup n'est pas installé sur le poste de développement). ADR-0009, proposée.
+  l'utilisateur courant sans droits d'administrateur, entrée dans « Applications installées ». Essayé dans
+  Windows Sandbox (installation, menu, désinstallation : 18 essais sur 18). ADR-0009, acceptée.
 - `Install-ZipWonder.ps1 -InPlace` et `Uninstall-ZipWonder.ps1 -KeepFiles`, utilisés par l'installateur.
 - Essais d'intégration dans Windows Sandbox, rangés dans `tools/sandbox/` (`Start-SandboxTests.ps1`).
-  Les archives piégées sont fabriquées au moment de l'essai, jamais versionnées.
+  Les archives piégées sont fabriquées au moment de l'essai, jamais versionnées. `-Setup` essaie `setup.exe`.
 - Captures authentiques de la version compilée (`design/screenshots/m10/`, 66 images) ; README mis à jour.
 
 ### Corrigé (M10)

@@ -96,7 +96,7 @@ if ($NoSign) {
     Write-Host "Paquet signé avec $($cert.Thumbprint)"
 }
 if ($Setup) {
-    # Installateur grand public (M10, ADR-0009 proposé) : Inno Setup 6, installé à part sur ce poste.
+    # Installateur grand public (M10, ADR-0009) : Inno Setup 6, installé à part sur ce poste.
     $iscc = @(
         (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
         (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),

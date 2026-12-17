@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
+﻿# SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 # Copyright (c) 2026 Mohamed Salmane SHAME. Tous droits réservés.
 #
 # Essai de l'installateur setup.exe (M10) dans Windows Sandbox, lancé par Start-SandboxTests.ps1 -Setup.

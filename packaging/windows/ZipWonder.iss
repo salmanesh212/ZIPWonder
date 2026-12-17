@@ -1,7 +1,7 @@
 ; SPDX-License-Identifier: LicenseRef-ZipWonder-Proprietary
 ; Copyright (c) 2026 Mohamed Salmane SHAME. Tous droits réservés.
 ;
-; Installateur grand public de ZipWonder (M10, ADR-0009, proposé) : setup.exe produit par Inno Setup 6
+; Installateur grand public de ZipWonder (M10, ADR-0009) : setup.exe produit par Inno Setup 6
 ; (licence d'Inno Setup : permissive, pas de GPL). Installation pour l'utilisateur courant, sans droits
 ; d'administrateur, dans %LOCALAPPDATA%\Programs\ZipWonder, avec une entrée dans « Applications installées ».
 ;

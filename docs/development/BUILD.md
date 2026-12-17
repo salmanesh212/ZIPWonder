@@ -87,7 +87,8 @@ Il faut **Inno Setup 6** (outil gratuit, licence non GPL, ADR-0009), installé �
 Le résultat est `build\msvc-release\setup\ZipWonder-<version>-setup.exe`. Il installe pour l'utilisateur
 courant, sans droits d'administrateur, puis appelle `Install-ZipWonder.ps1 -InPlace`. Sa désinstallation
 appelle `Uninstall-ZipWonder.ps1 -KeepFiles`. Sans signature reconnue, SmartScreen avertit au lancement et
-les entrées vont dans l'ancien menu.
+les entrées vont dans l'ancien menu. Pour l'essayer dans Windows Sandbox :
+`.\tools\sandbox\Start-SandboxTests.ps1 -Setup`.
 
 ### Essais dans Windows Sandbox
 
